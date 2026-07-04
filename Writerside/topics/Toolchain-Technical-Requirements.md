@@ -4,7 +4,7 @@
 Currently, toolchains expect the underlying backend server to be [docPouch](https://github.com/BFH-JTF/doc-pouch).  
 Hence, all database formats supported by docPouch can be used for a toolchain. 
 Please contact the author of docPouch if database formats beyond the currently supported ones are needed.
-## The Tool Manifest
+## Tool Manifest
 
 To become a part of a toolchain, a tool must provide structured information concerning its necessary data structure.
 This information is provided in a file named `manifest.json`.
@@ -126,3 +126,7 @@ Example:
     } 
 }
 ```
+
+## Source Tracking
+All documents created by tools with incoming structures defined in their Tool Definition Document need a key `source` in their `content`. 
+This array of strings contains all the IDs of the documents that have been used as input for this particular document.

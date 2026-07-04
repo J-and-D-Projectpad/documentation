@@ -1,4 +1,4 @@
-# Default Topic
+# Example Topic (remove later)
 
 
 ## Write content
