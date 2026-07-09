@@ -19,7 +19,8 @@ Without the TDD, the tool has no access to the server data.
 It should therefore warn users if the TDD is missing and advise them to contact an administrator.
 
 ## Define incoming/outgoing structures and tool icon
-For each tool, incoming and outgoing structures can be selected in the TDD. 
+For each tool, incoming and outgoing structures can be selected in the TDD via the incomingDataStructureIDs and outgoingDataStructureIDs fields.
+These are arrays of structure IDs that reference the docPouch structures this tool consumes as input and produces as output respectively.
 These structures previously have to be created manually or imported from a tool manifest.
 They are used when creating Data Import Templates (DIT) in the Dashboard to define the data flow among the tools in a toolchain.
 
