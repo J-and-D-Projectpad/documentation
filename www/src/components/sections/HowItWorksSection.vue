@@ -3,8 +3,8 @@ import PipelineDiagram from '../illustrations/PipelineDiagram.vue'
 
 const steps = [
   { title: 'A tool publishes its needs', body: 'The tool\u2019s author posts a short manifest describing what data it reads and writes.' },
-  { title: 'The admin enters the URL', body: 'ToolManager fetches the manifest and pre-fills the registration form automatically.' },
-  { title: 'ToolManager suggests connections', body: 'For each data role, it ranks the existing data structures and recommends the best fit.' },
+  { title: 'The admin enters the URL', body: 'The Dashboard fetches the manifest and pre-fills the registration form automatically.' },
+  { title: 'The Dashboard suggests connections', body: 'For each data role, it ranks the existing data structures and recommends the best fit.' },
   { title: 'The admin reviews and decides', body: 'Accept the suggestion, choose another, or create a new structure. Every role must be decided before the tool can join.' },
   { title: 'The tool joins the pool', body: 'Its definition is saved to the shared backbone; every other tool and the dashboard can now route documents to and from it.' },
 ]
