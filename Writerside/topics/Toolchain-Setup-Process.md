@@ -30,7 +30,7 @@ A small icon can be added to the Tool Definition Document as a Base64 string (ma
 ## Data Import Templates
 
 ### Data Import Template (DIT)
-The Data Import Template (DIT) is used when a tool is not reading an entire document but merely parts of it, e.g. a SWOT tool importing labels from PESTLE reports. A DIT contains an array of templates for each incoming structure defined in the Tool Definition Document of a tool.
+The Data Import Template (DIT) defines how a tool may import data from other tools' documents. A tool may only import data according to a DIT — without one, no import is possible. A DIT contains an array of templates for each incoming structure defined in the Tool Definition Document of a tool.
 
 #### Import String
 The import string is a combination of static text and references to structure keys in brackets, e.g.: `[name] (2026/2)`  

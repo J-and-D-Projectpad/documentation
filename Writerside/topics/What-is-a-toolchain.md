@@ -27,7 +27,7 @@ A toolchain consists of three kinds of components:
 1. An administrator registers a new tool in the Dashboard by providing its URL. The Dashboard fetches the tool's **manifest**, which declares the document roles the tool needs.
 2. During **role review**, the Dashboard maps each manifest role to a concrete data structure in docPouch, producing the Tool Definition Document (TDD).
 3. With the TDD stored in docPouch, every other component can discover the tool and route documents correctly.
-4. The **Dashboard** visualises the resulting document flows and lets administrators define Data Import Templates for partial data extraction.
+4. The **Dashboard** visualises the resulting document flows and lets administrators define Data Import Templates that govern how tools may import data from each other.
 5. **Individual tools** read their incoming structures, process data, and write results back to docPouch, including source tracking information.
 
 ## Document flow

@@ -17,20 +17,9 @@ Alternatively, a tool can be deployed with its TDD's document ID as a configurat
 
 ## Reading incoming data
 
-With the TDD in hand, the tool reads documents whose structure matches one of the IDs in `incomingDataStructureIDs`. The steps are:
+A tool may only import data from other tools' documents according to a **Data Import Template** (DIT). Without a DIT, no import is possible — this is by design, ensuring that every data flow in the toolchain is explicitly defined and controlled by an administrator.
 
-1. From the TDD's `assignments`, determine which role corresponds to which `(structureId, type, subType)`.
-2. Query docPouch for documents of the relevant `type` and `subType`.
-3. Optionally filter by the `source` field to find documents that were produced by specific upstream tools.
-4. Process the documents according to the tool's logic.
-
-### Full-document access
-
-When a tool needs an entire document, it reads it directly from docPouch using the structure ID from the TDD. This is the most common pattern: the tool requests all documents of a given type and subType, then processes each one in full.
-
-### Partial data access via Data Import Templates (DIT)
-
-Not every tool needs a complete document. A scoring tool, for example, might only need the `name` field from a criteria set, or a SWOT tool might import just the labels from a PESTLE report. For these cases, the Dashboard defines **Data Import Templates** (DITs) that specify how to extract partial data from an incoming structure.
+### Data import via Data Import Templates (DIT)
 
 A DIT is a docPouch document of type `0`, subType `1` that is linked to a specific tool via its `toolID` field. Its `structures` array contains one entry per incoming structure, each with:
 
@@ -38,9 +27,17 @@ A DIT is a docPouch document of type `0`, subType `1` that is linked to a specif
 - `templateName` — a human-readable label for this import option
 - `importString` — a pattern that combines static text with references to structure field keys in brackets (e.g., `[name] (2026/2)`)
 
-At runtime, a tool looks up its DITs by querying docPouch for documents of type `0`, subType `1` whose `toolID` matches its own TDD document ID. For each incoming structure, the tool can then resolve the import string by replacing bracketed references with the corresponding field values from the source document.
+At runtime, a tool follows these steps to import data:
 
-If no DIT exists for a tool, the tool cannot perform partial imports and must work with full documents only. See [The Role of the Toolchain Dashboard](The-Role-of-the-Toolchain-Dashboard.md) for how DITs are created and managed.
+1. From the TDD's `assignments`, determine which role corresponds to which `(structureId, type, subType)`.
+2. Look up the tool's DITs by querying docPouch for documents of type `0`, subType `1` whose `toolID` matches the tool's own TDD document ID.
+3. For each incoming structure listed in the DIT, query docPouch for documents of the relevant `type` and `subType`.
+4. Resolve the import string by replacing bracketed references (e.g., `[name]`) with the corresponding field values from the source document.
+5. Process the imported data according to the tool's logic.
+
+Multiple DITs can exist for the same tool, each extracting different fields or composing different import strings.
+
+If no DIT exists for a tool in the toolchain, the tool cannot import any data at all. See [The Role of the Toolchain Dashboard](The-Role-of-the-Toolchain-Dashboard.md) for how DITs are created and managed.
 
 ## Writing outgoing data
 

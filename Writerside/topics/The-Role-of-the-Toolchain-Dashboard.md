@@ -149,7 +149,7 @@ The key `structures` contains an array of import options. Each option
 - has a **name** that identifies the template to the user
 - provides an **import string**, referring to keys of the designated structure in brackets, e.g., `[name]`, optionally adding static text.
 
-If there is no Data Import Template available for a tool in the toolchain, it is unable to import data.
+If there is no Data Import Template available for a tool in the toolchain, it cannot import any data. A tool may only import data according to a DIT — this ensures that every data flow is explicitly defined and controlled by an administrator.
 There can be multiple Data Import Templates per document structure, extracting different parts.
 
 **Example content of a Data Import Template**
