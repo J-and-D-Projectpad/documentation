@@ -85,6 +85,31 @@ Which output of one tool becomes the input of another is **defined manually by t
 There are no fixed connections between tools, so new tools can be added to the toolchain at any time.
 The only exception is **SWOT → TOWS**, because both tools work on the same factors.
 
+#### Paths in mappings
+
+A mapping connects a source field with a target field. Both may be a **path** instead of a plain field name:
+
+| Path | Meaning |
+|------|---------|
+| `mission.text` | sub-field of an object |
+| `factors.political` | list inside an object |
+| `strategies.title` | one field from every list entry → list of values |
+| `factorDetails[category=strength]` | only the list entries where `category` is `strength` |
+| `factors.*[impactType=threat]` | `*` = all sub-fields (e.g. all PESTEL categories), then filtered |
+
+A target path such as `project.description` or `swotFactors.strengths` builds the nested object that the
+target tool expects. Several mappings into the same list are appended. Plain field names work as before.
+The logic lives in `mappingPath.js`, which is identical in every tool and in the Dashboard.
+
+Example (SWOT → TOWS):
+
+```
+factorDetails[category=strength]    → swotFactors.strengths
+factorDetails[category=weakness]    → swotFactors.weaknesses
+factorDetails[category=opportunity] → swotFactors.opportunities
+factorDetails[category=threat]      → swotFactors.threats
+```
+
 The Dashboard compares the manifests of all registered tools and **suggests** possible connections. These suggestions
 are recalculated whenever the manifests are loaded and are only hints; the user can connect any two tools.
 
