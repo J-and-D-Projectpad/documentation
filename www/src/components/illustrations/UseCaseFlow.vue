@@ -24,7 +24,7 @@
       <text x="75" y="60" text-anchor="middle" fill="var(--text-h)" font-size="13" font-weight="600" font-family="var(--sans)">PESTLE</text>
       <rect x="22" y="76" width="96" height="34" rx="6" fill="url(#uc-doc)" stroke="var(--accent-border)" stroke-width="1"/>
       <text x="70" y="93" text-anchor="middle" fill="var(--text-h)" font-size="10" font-family="var(--sans)">env. analysis</text>
-      <text x="70" y="128" text-anchor="middle" fill="var(--accent)" font-size="9" font-weight="600" font-family="var(--sans)">source: none</text>
+      <text x="70" y="128" text-anchor="middle" fill="var(--accent)" font-size="9" font-weight="600" font-family="var(--sans)">sourceDocs: none</text>
     </g>
     <line x1="140" y1="90" x2="166" y2="90" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 3"/>
     <polyline points="160,84 168,90 160,96" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
@@ -35,7 +35,7 @@
       <text x="233" y="60" text-anchor="middle" fill="var(--text-h)" font-size="13" font-weight="600" font-family="var(--sans)">SWOT</text>
       <rect x="180" y="76" width="106" height="34" rx="6" fill="url(#uc-doc)" stroke="var(--accent-border)" stroke-width="1"/>
       <text x="233" y="93" text-anchor="middle" fill="var(--text-h)" font-size="10" font-family="var(--sans)">labels only</text>
-      <text x="233" y="128" text-anchor="middle" fill="var(--accent)" font-size="9" font-weight="600" font-family="var(--sans)">source: PESTLE</text>
+      <text x="233" y="128" text-anchor="middle" fill="var(--accent)" font-size="9" font-weight="600" font-family="var(--sans)">sourceDocs: PESTLE</text>
     </g>
     <line x1="298" y1="90" x2="324" y2="90" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 3"/>
     <polyline points="318,84 326,90 318,96" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
@@ -46,7 +46,7 @@
       <text x="391" y="60" text-anchor="middle" fill="var(--text-h)" font-size="13" font-weight="600" font-family="var(--sans)">Criteria</text>
       <rect x="338" y="76" width="106" height="34" rx="6" fill="url(#uc-doc)" stroke="var(--accent-border)" stroke-width="1"/>
       <text x="391" y="93" text-anchor="middle" fill="var(--text-h)" font-size="10" font-family="var(--sans)">criteria + weights</text>
-      <text x="391" y="128" text-anchor="middle" fill="var(--accent)" font-size="9" font-weight="600" font-family="var(--sans)">source: none</text>
+      <text x="391" y="128" text-anchor="middle" fill="var(--accent)" font-size="9" font-weight="600" font-family="var(--sans)">sourceDocs: none</text>
     </g>
     <line x1="456" y1="90" x2="482" y2="90" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 3"/>
     <polyline points="476,84 484,90 476,96" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
@@ -57,7 +57,7 @@
       <text x="549" y="60" text-anchor="middle" fill="var(--text-h)" font-size="13" font-weight="600" font-family="var(--sans)">Scoring</text>
       <rect x="496" y="76" width="106" height="34" rx="6" fill="url(#uc-doc)" stroke="var(--accent-border)" stroke-width="1"/>
       <text x="549" y="93" text-anchor="middle" fill="var(--text-h)" font-size="10" font-family="var(--sans)">scores</text>
-      <text x="549" y="128" text-anchor="middle" fill="var(--accent)" font-size="9" font-weight="600" font-family="var(--sans)">source: both</text>
+      <text x="549" y="128" text-anchor="middle" fill="var(--accent)" font-size="9" font-weight="600" font-family="var(--sans)">sourceDocs: both</text>
     </g>
     <line x1="614" y1="90" x2="640" y2="90" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 3"/>
     <polyline points="634,84 642,90 634,96" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>

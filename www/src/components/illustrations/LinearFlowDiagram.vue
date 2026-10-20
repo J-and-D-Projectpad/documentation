@@ -27,18 +27,18 @@
 
     <!-- arrow + doc A -->
     <g stroke="var(--accent)" stroke-width="2" stroke-linecap="round">
-      <line x1="135" y1="100" x2="195" y2="100" stroke-dasharray="5 4"/>
-      <polyline points="188,94 196,100 188,106" fill="none"/>
+      <line x1="135" y1="100" x2="179" y2="100" stroke-dasharray="5 4"/>
+      <polyline points="172,94 180,100 172,106" fill="none"/>
     </g>
     <g filter="url(#lf-shadow)">
-      <rect x="200" y="78" width="70" height="44" rx="8" fill="url(#lf-doc)" stroke="var(--accent-border)" stroke-width="1.5"/>
+      <rect x="185" y="78" width="100" height="44" rx="8" fill="url(#lf-doc)" stroke="var(--accent-border)" stroke-width="1.5"/>
       <text x="235" y="96" text-anchor="middle" fill="var(--text-h)" font-size="12" font-weight="600" font-family="var(--sans)">Document</text>
-      <text x="235" y="112" text-anchor="middle" fill="var(--accent)" font-size="10" font-family="var(--sans)">source: none</text>
+      <text x="235" y="112" text-anchor="middle" fill="var(--accent)" font-size="10" font-family="var(--sans)">sourceDocs: none</text>
     </g>
 
     <!-- arrow + Tool B -->
     <g stroke="var(--accent)" stroke-width="2" stroke-linecap="round">
-      <line x1="275" y1="100" x2="335" y2="100" stroke-dasharray="5 4"/>
+      <line x1="290" y1="100" x2="335" y2="100" stroke-dasharray="5 4"/>
       <polyline points="328,94 336,100 328,106" fill="none"/>
     </g>
     <g filter="url(#lf-shadow)">
@@ -49,13 +49,13 @@
 
     <!-- arrow + doc B -->
     <g stroke="var(--accent)" stroke-width="2" stroke-linecap="round">
-      <line x1="455" y1="100" x2="515" y2="100" stroke-dasharray="5 4"/>
-      <polyline points="508,94 516,100 508,106" fill="none"/>
+      <line x1="455" y1="100" x2="505" y2="100" stroke-dasharray="5 4"/>
+      <polyline points="498,94 506,100 498,106" fill="none"/>
     </g>
     <g filter="url(#lf-shadow)">
-      <rect x="520" y="78" width="90" height="44" rx="8" fill="url(#lf-doc)" stroke="var(--accent-border)" stroke-width="1.5"/>
+      <rect x="510" y="78" width="110" height="44" rx="8" fill="url(#lf-doc)" stroke="var(--accent-border)" stroke-width="1.5"/>
       <text x="565" y="96" text-anchor="middle" fill="var(--text-h)" font-size="12" font-weight="600" font-family="var(--sans)">Document</text>
-      <text x="565" y="112" text-anchor="middle" fill="var(--accent)" font-size="10" font-family="var(--sans)">source: doc A</text>
+      <text x="565" y="112" text-anchor="middle" fill="var(--accent)" font-size="10" font-family="var(--sans)">sourceDocs: doc A</text>
     </g>
   </svg>
 </template>
