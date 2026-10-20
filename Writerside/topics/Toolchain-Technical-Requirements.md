@@ -110,6 +110,26 @@ Two optional settings per mapping:
 
 In the Dashboard, `rename` is typed as `factorText→text` (several pairs separated by commas) and `single` is a checkbox.
 
+#### Several source documents
+
+By default a mapping reads **one** source document: the one whose title (or `name`) contains the name of the
+active case, otherwise the first. With `"multiple": true` on the mapping (Dashboard checkbox *all case documents*)
+it reads **all** documents of the case with that structure, e.g. three TAM-SAM-SOM analyses as three options for
+SysConsens. Lists are appended, single values become a list, and every document is recorded in `sourceDocs`.
+
+#### Documents per case
+
+Tools save their documents with the case name in the title (e.g. `SWOT Analysis – Mosterei Hügli`) and load the
+document of the active case, so one case does not overwrite another. The case comes from the `?case=` parameter
+the Dashboard passes when it opens a tool.
+
+#### Criteria and value names
+
+- Vision-Mission-Values stores the names of its corporate values in `valueDetails` (`[{ id, name, desc }]`) next to
+  the IDs in `values`. Map `valueDetails.name` to use the values elsewhere.
+- Scoring imports into its criteria when the mapping target is `criteria`; every other target fills the alternatives.
+- Ranker can add documents imported via a Data Import Template either as alternatives or as criteria.
+
 Example (SWOT → TOWS):
 
 ```
