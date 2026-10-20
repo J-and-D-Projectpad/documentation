@@ -183,7 +183,7 @@ Document flows are purely informational and are not enforced by code. They defin
 The Dashboard uses two sources of flow information:
 
 1. **Declared flows** — Documents Flow Recommendations (type 0, subType 3) define the intended data paths between tools and structures.
-2. **Actual flows** — The `source` field in each document's content records which upstream documents contributed to it, allowing the Dashboard to reconstruct and display the real data lineage. See [Source Tracking](Source-Tracking.md) for details.
+2. **Actual flows** — The `sourceDocs` field in each document's content records which upstream documents contributed to it, allowing the Dashboard to reconstruct and display the real data lineage. See [Source Tracking](Source-Tracking.md) for details.
 
 The Dashboard cross-references both sources to show administrators both the planned and the actual document flows, highlighting any discrepancies.
 

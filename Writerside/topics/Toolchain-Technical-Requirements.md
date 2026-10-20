@@ -26,6 +26,10 @@ The manifest can be generated dynamically by the tool or be provided as static f
 
 Available field types are: `string`, `number`, `boolean`, `array`, `object`
 
+The complete JSON Schema for manifests is maintained in the repository
+[toolchain-manifest](https://github.com/Toolchain-Family/toolchain-manifest) (`schema/toolchain-manifest.schema.json`).
+Tool authors can validate their manifest there with `npm run validate`.
+
 ### Manifest Role Structure
 
 A role is a functionality within a tool linked to a document structure.
@@ -52,6 +56,37 @@ A role is a functionality within a tool linked to a document structure.
   ]
 }
 ```
+
+Optional field and role properties:
+
+- `items` – element type of an `array` field, or the key of another role (e.g. `"items": "corporateValue"`)
+- `reference` – key of another role that an `object` field points to
+- `direction` (on a role) – `provides` (default), `consumes` or `both`; describes the role's place in the data flow
+  (see `PORTS.md` in [toolchain-manifest](https://github.com/Toolchain-Family/toolchain-manifest))
+
+### Provenance Fields
+
+The main role of every tool (the role describing the tool's main output document) must declare the two provenance
+fields as its last fields:
+
+```
+{ "key": "sourceDocs", "display": "Source Documents (data-flow inputs)", "type": "array" },
+{ "key": "inheritedData", "display": "Inherited Data (origin doc IDs)", "type": "object" }
+```
+
+At runtime the tool fills these fields as described in [Source Tracking](Source-Tracking.md).
+Because all tools share these two fields, they are ignored when the Dashboard compares manifests to suggest
+connections between tools.
+
+### Connections Between Tools
+
+Which output of one tool becomes the input of another is **defined manually by the user** for each connection
+(see Data Import Templates in [The Role of the Toolchain Dashboard](The-Role-of-the-Toolchain-Dashboard.md)).
+There are no fixed connections between tools, so new tools can be added to the toolchain at any time.
+The only exception is **SWOT → TOWS**, because both tools work on the same factors.
+
+The Dashboard compares the manifests of all registered tools and **suggests** possible connections. These suggestions
+are recalculated whenever the manifests are loaded and are only hints; the user can connect any two tools.
 
 ### Manifest Requirements
 
@@ -141,5 +176,5 @@ The toolchain reserves the following (type, subType) pairs for its own use:
 All other type/subType pairs are available for tool-specific data structures. The Dashboard assigns these during role review.
 
 ## Source Tracking
-All documents created by tools with incoming structures defined in their Tool Definition Document need a key `source` in their `content`. 
-This array of strings contains all the IDs of the documents that have been used as input for this particular document. For a detailed explanation, see [Source Tracking](Source-Tracking.md).
+All documents created by tools with incoming structures defined in their Tool Definition Document need the keys `sourceDocs` and `inheritedData` in their `content`. 
+`sourceDocs` is an array with one entry (including the docPouch document ID) per document that has been used as input for this particular document. For a detailed explanation, see [Source Tracking](Source-Tracking.md).

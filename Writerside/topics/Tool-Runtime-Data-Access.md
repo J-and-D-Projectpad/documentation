@@ -45,7 +45,7 @@ When a tool produces output, it writes documents back to docPouch using the stru
 
 1. Determine the correct `type` and `subType` from the TDD's `assignments` for the role being written.
 2. Create a new document in docPouch with the appropriate type, subType, and content.
-3. Include a `source` array in the document content listing the document IDs that were used as input for this output. This enables downstream tools and the dashboard to trace the data lineage.
+3. Include a `sourceDocs` array (one entry per input document, with its docPouch ID) and an `inheritedData` object in the document content. This enables downstream tools and the dashboard to trace the data lineage.
 
 ## Handling a missing TDD
 
@@ -69,4 +69,4 @@ The authentication method depends on the tool's deployment context and whether i
 ## Further reading
 
 - [Toolchain Technical Requirements](Toolchain-Technical-Requirements.md) — TDD and assignments format
-- [Source Tracking](Source-Tracking.md) — how the `source` field enables data lineage
+- [Source Tracking](Source-Tracking.md) — how the `sourceDocs` field enables data lineage
