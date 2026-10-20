@@ -101,13 +101,29 @@ A target path such as `project.description` or `swotFactors.strengths` builds th
 target tool expects. Several mappings into the same list are appended. Plain field names work as before.
 The logic lives in `mappingPath.js`, which is identical in every tool and in the Dashboard.
 
+Two optional settings per mapping:
+
+| Setting | Example | Effect |
+|---------|---------|--------|
+| `rename` | `{ "factorText": "text" }` | copies a field inside every list entry to the name the target tool shows (the original field stays) |
+| `single` | `true` | takes the first value instead of a list, for target fields that hold one text (e.g. `marketDefinition.marketName`) |
+
+In the Dashboard, `rename` is typed as `factorText→text` (several pairs separated by commas) and `single` is a checkbox.
+
 Example (SWOT → TOWS):
 
 ```
-factorDetails[category=strength]    → swotFactors.strengths
-factorDetails[category=weakness]    → swotFactors.weaknesses
-factorDetails[category=opportunity] → swotFactors.opportunities
-factorDetails[category=threat]      → swotFactors.threats
+factorDetails[category=strength]    → swotFactors.strengths      rename factorText→text, category→swotType
+factorDetails[category=weakness]    → swotFactors.weaknesses     rename factorText→text, category→swotType
+factorDetails[category=opportunity] → swotFactors.opportunities  rename factorText→text, category→swotType
+factorDetails[category=threat]      → swotFactors.threats        rename factorText→text, category→swotType
+```
+
+Stored in the case document as:
+
+```json
+{ "source": "factorDetails[category=strength]", "target": "swotFactors.strengths",
+  "rename": { "factorText": "text", "category": "swotType" } }
 ```
 
 The Dashboard compares the manifests of all registered tools and **suggests** possible connections. These suggestions
