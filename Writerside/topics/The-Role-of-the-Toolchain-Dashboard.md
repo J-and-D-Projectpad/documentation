@@ -149,7 +149,7 @@ The key `structures` contains an array of import options. Each option
 - has a **name** that identifies the template to the user
 - provides an **import string**, referring to keys of the designated structure in brackets, e.g., `[name]`, optionally adding static text.
 
-If there is no Data Import Template available for a tool in the toolchain, it cannot import any data. A tool may only import data according to a DIT — this ensures that every data flow is explicitly defined and controlled by an administrator.
+Data Import Templates are the default way a tool imports data. A DIT belongs to one tool and either to one case (`caseId`) or, as a template, to all cases. Creating DITs requires the role manager (see [Roles and Permissions](Roles-and-Permissions.md)). If no DIT applies, a tool falls back to the mappings stored in the case document; see [Tool Runtime Data Access](Tool-Runtime-Data-Access.md).
 There can be multiple Data Import Templates per document structure, extracting different parts.
 
 **Example content of a Data Import Template**

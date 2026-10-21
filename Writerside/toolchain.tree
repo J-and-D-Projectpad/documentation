@@ -9,6 +9,8 @@
     <toc-element topic="What-is-a-toolchain.md"/>
     <toc-element topic="docPouch-Backend.md"/>
     <toc-element topic="Toolchain-Technical-Requirements.md"/>
+    <toc-element topic="Adding-a-New-Tool.md"/>
+    <toc-element topic="Roles-and-Permissions.md"/>
     <toc-element topic="The-Role-of-the-Toolchain-Dashboard.md"/>
     <toc-element topic="Tool-Runtime-Data-Access.md"/>
     <toc-element topic="Source-Tracking.md"/>

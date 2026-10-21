@@ -17,27 +17,65 @@ Alternatively, a tool can be deployed with its TDD's document ID as a configurat
 
 ## Reading incoming data
 
-A tool may only import data from other tools' documents according to a **Data Import Template** (DIT). Without a DIT, no import is possible — this is by design, ensuring that every data flow in the toolchain is explicitly defined and controlled by an administrator.
+A tool imports data from other tools' documents in one of two ways. **Data Import Templates (DIT) are the
+default.** Mappings stored in the case document are a fallback for single experiments.
 
-### Data import via Data Import Templates (DIT)
+### Data Import Templates (default)
 
-A DIT is a docPouch document of type `0`, subType `1` that is linked to a specific tool via its `toolID` field. Its `structures` array contains one entry per incoming structure, each with:
+A DIT is a docPouch document of type `0`, subType `1`. It belongs to exactly one tool (`toolID` = the
+`_id` of that tool's TDD) and either to one case (`caseId`) or, without `caseId`, to all cases (template).
 
-- `incomingStructureId` — the structure ID the template extracts data from
-- `templateName` — a human-readable label for this import option
-- `importString` — a pattern that combines static text with references to structure field keys in brackets (e.g., `[name] (2026/2)`)
+```json
+{
+  "toolID": "<TDD of the target tool>",
+  "caseId": "<case document>",
+  "name": "TAM-SAM-SOM ← Distance from Core",
+  "structures": [{
+    "templateName": "Market from Distance from Core",
+    "incomingStructureId": "<_id of the source structure>",
+    "fieldMappings": [
+      { "source": "opportunities[id=O1].name", "target": "marketDefinition.marketName", "single": true }
+    ],
+    "importString": "",
+    "importTarget": "items",
+    "multiple": false
+  }]
+}
+```
 
-At runtime, a tool follows these steps to import data:
+| Field | Meaning |
+|-------|---------|
+| `toolID` | TDD of the tool that imports |
+| `caseId` | case document the DIT is for; missing = template for all cases |
+| `structures[].incomingStructureId` | data structure the data comes from |
+| `structures[].fieldMappings` | source → target, with paths, `rename` and `single` (see [Technical Requirements](Toolchain-Technical-Requirements.md#paths-in-mappings)) |
+| `structures[].importString` | optional text pattern per source document, e.g. `[marketName] ([marketSector])`; paths are allowed |
+| `structures[].importTarget` | target field for the texts of `importString` (default `items`) |
+| `structures[].multiple` | `true` = read all documents of the case with this structure |
 
-1. From the TDD's `assignments`, determine which role corresponds to which `(structureId, type, subType)`.
-2. Look up the tool's DITs by querying docPouch for documents of type `0`, subType `1` whose `toolID` matches the tool's own TDD document ID.
-3. For each incoming structure listed in the DIT, query docPouch for documents of the relevant `type` and `subType`.
-4. Resolve the import string by replacing bracketed references (e.g., `[name]`) with the corresponding field values from the source document.
-5. Process the imported data according to the tool's logic.
+At runtime a tool:
 
-Multiple DITs can exist for the same tool, each extracting different fields or composing different import strings.
+1. reads all TDDs (type 0/0) and finds its own by its URL (or a configured document ID),
+2. reads all DITs (type 0/1) with `toolID` = its TDD,
+3. takes the DITs of the active case (`?case=` parameter) and, for every source structure they do not cover,
+   the templates,
+4. resolves type, subType and source tool of each `incomingStructureId` through the `assignments` of the
+   registered TDDs,
+5. shows one import button per DIT entry and, on click, reads the source document(s) and applies the field
+   mappings.
 
-If no DIT exists for a tool in the toolchain, the tool cannot import any data at all. See [The Role of the Toolchain Dashboard](The-Role-of-the-Toolchain-Dashboard.md) for how DITs are created and managed.
+Who may create DITs is controlled by docPouch (role `manager`, see [Roles and Permissions](Roles-and-Permissions.md)).
+Case DITs are shared with the team's group, templates with the department.
+
+The logic is identical in every tool: `ditImport.js` (finding the DITs) and `mappingPath.js` (applying
+mappings). Nothing in it refers to a specific tool, so new tools work as soon as they are registered.
+
+### Mappings in the case document (fallback)
+
+The Dashboard stores the toolchain of a case in a case document (type `98`, subType `0`). Its `dataFlow` list
+holds mappings per connection with the same `fieldMappings` format. A tool opened from the Dashboard
+(`?case=<case document>&instance=<tool instance>`) uses these mappings **only if no DIT applies**. In the
+Dashboard, the mappings of a connection can be published as a DIT for the case or as a template.
 
 ## Writing outgoing data
 

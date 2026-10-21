@@ -223,6 +223,11 @@ Example:
 }
 ```
 
+## Roles
+
+Who may register tools, create structures or create Data Import Templates is enforced by docPouch.
+See [Roles and Permissions](Roles-and-Permissions.md).
+
 ## Reserved type / subType Pairs
 
 The toolchain reserves the following (type, subType) pairs for its own use:
@@ -233,6 +238,7 @@ The toolchain reserves the following (type, subType) pairs for its own use:
 | 0    | 1       | Data Import Template |
 | 0    | 2       | Data Import String |
 | 0    | 3       | Documents Flow Recommendation |
+| 98   | 0       | Case document (toolchain of a case, written by the Dashboard) |
 
 All other type/subType pairs are available for tool-specific data structures. The Dashboard assigns these during role review.
 
