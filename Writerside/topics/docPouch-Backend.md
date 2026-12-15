@@ -10,7 +10,7 @@ docPouch is a RESTful document server that stores structured documents grouped b
 |---------|-------------|
 | **Document** | A JSON content blob stored under a unique ID, classified by type and subType. Documents can be public or restricted to specific groups and departments. |
 | **Structure** | A schema definition that describes the expected fields, their types, and their display names for a given type/subType pair. Structures enforce consistency across documents of the same kind. |
-| **Type / SubType** | A two-level classification system. Each (type, subType) pair corresponds to exactly one structure. For example, type `1`, subType `0` might define the structure for a "Criterion" document. |
+| **Type / SubType** | A two-level classification system. Each (type, subType) pair corresponds to exactly one structure — the server rejects structure creations and updates that would duplicate a pair. For example, type `1`, subType `0` might define the structure for a "Criterion" document. |
 | **User** | An authenticated identity with a department and group assignment. docPouch uses these to enforce access control. |
 
 ## Role in the toolchain
@@ -28,6 +28,10 @@ docPouch supports per-document access control based on:
 - **Public visibility** — Documents can be marked as public, making them readable by any authenticated user.
 - **Group sharing** — Documents can be shared with the author's group.
 - **Department sharing** — Documents can be shared with the author's department.
+
+These visibility settings are read grants only: updating or deleting a document is restricted to its owner and
+administrators, regardless of the sharing configuration. (Optional server-side protected-structure rules can further
+restrict writes on specific type/subType pairs to a minimum role.)
 
 Tool Definition Documents are always public so that every toolchain participant can read them. User-facing documents typically follow the access rules appropriate to their content.
 

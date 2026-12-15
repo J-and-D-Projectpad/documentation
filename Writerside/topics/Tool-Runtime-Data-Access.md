@@ -13,6 +13,10 @@ A tool discovers its TDD by querying docPouch for documents of type `0`, subType
 3. Find the document whose `content.url` matches the tool's own public URL.
 4. Read and parse the TDD content.
 
+Note that `content.url` matching is a client-side step: docPouch query and listing endpoints filter on document
+metadata (ID, owner, title, type, subType, sharing flags), not on content fields. Step 3 therefore matches against
+the listed documents' contents in the tool itself. The same applies to DIT discovery below.
+
 Alternatively, a tool can be deployed with its TDD's document ID as a configuration parameter, avoiding the lookup step entirely.
 
 ## Reading incoming data
@@ -30,7 +34,7 @@ A DIT is a docPouch document of type `0`, subType `1` that is linked to a specif
 At runtime, a tool follows these steps to import data:
 
 1. From the TDD's `assignments`, determine which role corresponds to which `(structureId, type, subType)`.
-2. Look up the tool's DITs by querying docPouch for documents of type `0`, subType `1` whose `toolID` matches the tool's own TDD document ID.
+2. Look up the tool's DITs by querying docPouch for documents of type `0`, subType `1`; since the query works on metadata only, match each DIT's `toolID` against the tool's own TDD document ID client-side.
 3. For each incoming structure listed in the DIT, query docPouch for documents of the relevant `type` and `subType`.
 4. Resolve the import string by replacing bracketed references (e.g., `[name]`) with the corresponding field values from the source document.
 5. Process the imported data according to the tool's logic.
