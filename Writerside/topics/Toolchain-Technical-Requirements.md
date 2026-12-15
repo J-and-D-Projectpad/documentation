@@ -27,7 +27,7 @@ The manifest can be generated dynamically by the tool or be provided as static f
 Available field types are: `string`, `number`, `boolean`, `array`, `object`
 
 The complete JSON Schema for manifests is maintained in the repository
-[toolchain-manifest](https://github.com/Toolchain-Family/toolchain-manifest) (`schema/toolchain-manifest.schema.json`).
+[toolchain-manifest](https://github.com/J-and-D-Projectpad/toolchain-manifest) (`schema/toolchain-manifest.schema.json`).
 Tool authors can validate their manifest there with `npm run validate`.
 
 ### Manifest Role Structure
@@ -62,7 +62,7 @@ Optional field and role properties:
 - `items` – element type of an `array` field, or the key of another role (e.g. `"items": "corporateValue"`)
 - `reference` – key of another role that an `object` field points to
 - `direction` (on a role) – `provides` (default), `consumes` or `both`; describes the role's place in the data flow
-  (see `PORTS.md` in [toolchain-manifest](https://github.com/Toolchain-Family/toolchain-manifest))
+  (see `PORTS.md` in [toolchain-manifest](https://github.com/J-and-D-Projectpad/toolchain-manifest))
 
 ### Provenance Fields
 
