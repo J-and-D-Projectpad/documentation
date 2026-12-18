@@ -33,7 +33,7 @@ const steps = [
       </div>
 
       <p style="margin-top: 32px; max-width: 68ch;">
-        Notice what a tool author <em>doesn\u2019t</em> have to build: no database, no login system,
+        Notice what a tool author <em>doesn't</em> have to build: no database, no login system,
         no access-control logic. docPouch handles persistence, authentication, and permissions
         for the whole chain. A tool only declares what data it reads and writes — the backbone
         takes care of storing it safely and making sure only the right people can see it.

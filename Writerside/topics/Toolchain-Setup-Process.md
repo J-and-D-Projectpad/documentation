@@ -5,6 +5,18 @@ This step requires:
 1. a configured and running docPouch instance
 2. a correctly configured Toolchain Dashboard (TCB) with an administrator logged in
 
+### First-run setup
+When an administrator opens the Dashboard for the first time, a setup step performs two things:
+
+1. **OIDC client registration** — the Dashboard registers itself with the docPouch identity provider using a
+   registration token issued by the docPouch administrator, and persists the resulting client configuration locally.
+2. **Seeding the reserved structures** — the four reserved structures (0/0 Tool Definition, 0/1 Data Import Template,
+   0/2 Data Import String, 0/3 Documents Flow Recommendation) are created if they do not exist yet. Positions already
+   occupied are reported and left untouched.
+
+Tools themselves are not seeded; they are registered via the manifest flow described below. Registration creates the
+tool's data structures during role review and persists the Tool Definition Document.
+
 ### The Tool Pool
 The tool pool is a list of all tools partaking in a toolchain. 
 Each document contains the definitions needed to run the tool in its toolchain.

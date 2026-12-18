@@ -34,6 +34,15 @@ For every tool in the pool, the Dashboard provides full CRUD operations: listing
 
 Tool documents are stored as public documents in docPouch so that all participants of the toolchain can read them.
 
+### Registry hygiene
+
+The Tool Pool should contain exactly one tool document per tool. Duplicate or legacy registrations must be merged or
+removed: both the Dashboard and standalone tools locate a tool's TDD by matching their own URL against `content.url`,
+so ambiguous duplicates or registrations without a `url` field make discovery unreliable — tools either refuse with
+an "ambiguous TDD" message or cannot find their configuration at all. Documents left behind by earlier registration
+rounds (for example by the retired standalone Toolchain Tool Manager) should be cleaned up when a toolchain is
+migrated to the Dashboard-managed registry.
+
 ### Discovering Tools via the Manifest
 
 Tool authors do not interact with the Dashboard directly. Instead, they publish a `manifest.json` at a stable URL (served by the tool's own web server), and the Dashboard discovers it when an administrator registers the tool by entering its URL.
@@ -99,7 +108,7 @@ Describes what data can be imported from which structures.
 |Field  |Display Name  |Type  |Items  |
 |--|--|--|--|
 |toolID  |ID of tool importing into  |string  |—  |
-|structures  |Structures  |array  |[ID of Data Import String Structure]  |
+|structures  |Structures  |array  |Data Import String document IDs, or inline import definitions with the fields below  |
 
 #### Data Import String (Type 0 / SubType 2)
 Holds the actual import payload. Fields:
@@ -143,11 +152,13 @@ Each flow entry specifies:
 ### Defining Data Import Templates (DIT) and Import Strings
 
 The Data Import Template is a docPouch document with type 0 and subtype 1. It contains the ID of the Tool Definition Document this template is aimed at in `toolID`.
-The key `structures` contains an array of import options. Each option
+The key `structures` contains an array of import options. Each option is either an **inline object** carrying the three keys below, or the **document ID of a Data Import String** (type 0/subType 2) that holds the same keys — tools accept both forms.
+
+Each option
 
 - relates to an **incoming structure** defined in the Tool Definition Document by its ID (`incomingStructureId`)
-- has a **name** that identifies the template to the user
-- provides an **import string**, referring to keys of the designated structure in brackets, e.g., `[name]`, optionally adding static text.
+- has a **name** that identifies the template to the user (`templateName`)
+- provides an **import string** (`importString`): a template in which bracketed references to the incoming structure's field keys — e.g. `[name]` — are replaced with the corresponding values of the source document; any remaining text is kept verbatim.
 
 If there is no Data Import Template available for a tool in the toolchain, it cannot import any data. A tool may only import data according to a DIT — this ensures that every data flow is explicitly defined and controlled by an administrator.
 There can be multiple Data Import Templates per document structure, extracting different parts.
@@ -177,6 +188,14 @@ There can be multiple Data Import Templates per document structure, extracting d
 }
 ```
 
+> **Known deviation (Dashboard):** when an administrator saves a Data Import Template through the Dashboard's
+> data-flow editor, the Dashboard materialises one Data Import String per source structure whose `importString`
+> encodes the field mappings as `[sourceField] => [targetField]` pairs joined by `; `. This is **not** the
+> value-substitution syntax described above: tools that resolve import strings per this chapter cannot yet consume
+> such materialised documents. The operative field mappings live with the toolchain case — see
+> [Toolchain Cases and the Workspace](Toolchain-Cases-and-Workspace.md) — and should be treated as the
+> Dashboard-internal representation until the materialisation is aligned with the contract.
+
 ### Illustrating Document Flows
 Document flows are purely informational and are not enforced by code. They define where documents of a certain structure are expected to flow through the toolchain. Additionally, since documents are expected to **document** their source documents, the actual flow of documents can be visualised as well.
 
@@ -189,7 +208,7 @@ The Dashboard cross-references both sources to show administrators both the plan
 
 ## Authentication and Access Control
 
-The Dashboard is an **admin-only** application. After OIDC authentication (Authorization Code Flow with PKCE) against the docPouch server's identity provider, the Dashboard verifies that the authenticated user is an administrator. Non-admin users are denied access and their session is cleared.
+The Dashboard's **tool management view** is restricted to administrators. After OIDC authentication (Authorization Code Flow with PKCE) against the docPouch server's identity provider, the Dashboard verifies that the authenticated user is an administrator before showing the tool-management view. All other views — the tool library, the chain workspace, the data-flow editor, and the embedded tool views — are available to every authenticated user; unauthenticated visitors are redirected to the start page.
 
 The OIDC client registration requires a registration token issued by the docPouch administrator, which is supplied during the first-time server configuration and persisted locally so subsequent visits skip the configuration step. This ensures that only operators with the appropriate credentials can alter the toolchain's tool registry.
 

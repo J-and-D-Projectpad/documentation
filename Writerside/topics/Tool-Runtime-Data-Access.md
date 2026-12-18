@@ -70,7 +70,26 @@ Individual tools authenticate with docPouch using the same mechanisms that the D
 
 The authentication method depends on the tool's deployment context and whether it acts on behalf of a specific user or as a service account.
 
+## Standalone tools and Dashboard-embedded views
+
+The runtime contract described on this page applies to every tool that runs as its own web application
+(**standalone tool**): it discovers its TDD, resolves all role bindings from `assignments`, and imports only via
+Data Import Templates.
+
+The Dashboard additionally offers **embedded tool views** for registered tools. These are part of the Dashboard
+application and follow the same placement contract — the (type, subType) position an embedded form reads and writes
+is taken exclusively from the tool's `assignments` (the structure itself is resolved via the assignment's
+`structureId`), and a tool without a complete assignment is refused with a hint to ask an administrator to register
+it via the Dashboard's Tool Manager view. Embedded views currently have two limitations:
+
+- Documents created through an embedded form do not yet include the `sourceDocs`/`inheritedData` provenance keys.
+- Embedded views do not consume Data Import Templates; cross-tool data flow is defined and traced in the Dashboard's
+  data-flow editor instead (see [Toolchain Cases and the Workspace](Toolchain-Cases-and-Workspace.md)).
+
+The provenance and DIT contracts remain binding for standalone and third-party tools.
+
 ## Further reading
 
 - [Toolchain Technical Requirements](Toolchain-Technical-Requirements.md) — TDD and assignments format
 - [Source Tracking](Source-Tracking.md) — how the `sourceDocs` field enables data lineage
+- [Toolchain Cases and the Workspace](Toolchain-Cases-and-Workspace.md) — how the Dashboard's workspace, cases, and data-flow mappings work

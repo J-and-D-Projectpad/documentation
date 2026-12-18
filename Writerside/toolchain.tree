@@ -13,4 +13,5 @@
     <toc-element topic="Tool-Runtime-Data-Access.md"/>
     <toc-element topic="Source-Tracking.md"/>
     <toc-element topic="Toolchain-Setup-Process.md"/>
+    <toc-element topic="Toolchain-Cases-and-Workspace.md"/>
 </instance-profile>

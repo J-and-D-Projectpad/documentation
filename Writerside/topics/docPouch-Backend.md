@@ -51,6 +51,7 @@ The toolchain reserves the following (type, subType) pairs for its own use:
 | 0 | 1 | Data Import Template |
 | 0 | 2 | Data Import String |
 | 0 | 3 | Documents Flow Recommendation |
+| 98 | 0 | Toolchain case document (Dashboard workspace) |
 
 All other type/subType pairs are available for tool-specific data structures. The Dashboard assigns these during role review.
 
@@ -58,4 +59,4 @@ All other type/subType pairs are available for tool-specific data structures. Th
 
 - [Toolchain Technical Requirements](Toolchain-Technical-Requirements.md) — details on structures, manifests, and TDDs
 - [The Role of the Toolchain Dashboard](The-Role-of-the-Toolchain-Dashboard.md) — how the Dashboard creates and manages structures, registers tools, and visualises document flows
-- [The Role of the Toolchain Dashboard](The-Role-of-the-Toolchain-Dashboard.md) — how the dashboard uses documents and templates
+- [Toolchain Cases and the Workspace](Toolchain-Cases-and-Workspace.md) — how toolchains are assembled, connected, and persisted as case documents

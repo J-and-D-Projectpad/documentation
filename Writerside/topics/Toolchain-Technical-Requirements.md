@@ -91,8 +91,9 @@ are recalculated whenever the manifests are loaded and are only hints; the user 
 ### Manifest Requirements
 
 - The tool offering the manifest, must return `Access-Control-Allow-Origin: *` headers
-- The manifest allows tool authors to publish metadata that autopopulates the Toolchain Tool Manager's forms when an
-  administrator adds the tool to their toolchain.
+  (see the deployment note below).
+- The manifest allows tool authors to publish metadata that autopopulates the Toolchain Dashboard's registration
+  form when an administrator adds the tool to their toolchain.
 - Manifest authors can use either `key` OR `name` for roles and fields – the Dashboard treats them as equivalent. Same with
   `display`/`displayName` for field labels. The first non-empty value wins.
   These examples are all equivalenty:
@@ -105,6 +106,11 @@ are recalculated whenever the manifests are loaded and are only hints; the user 
 ```
 
 This provides backwards compatibility – if an older manifest uses `name` instead of `key`, it still works.
+
+> **Deployment note (CORS in practice):** In the reference deployment the Dashboard and all tools are served from the
+> same origin under a shared `/tc/` mount (`/tc/Dashboard/`, `/tc/<Tool>/`). Same-origin manifest requests need no CORS
+> headers at all. The `Access-Control-Allow-Origin` requirement above applies whenever the Dashboard runs on a
+> different origin than the tool it registers.
 
 ## Tool Definition Document (TDD)
 
@@ -172,6 +178,7 @@ The toolchain reserves the following (type, subType) pairs for its own use:
 | 0    | 1       | Data Import Template |
 | 0    | 2       | Data Import String |
 | 0    | 3       | Documents Flow Recommendation |
+| 98   | 0       | Toolchain case document (Dashboard workspace, see [Toolchain Cases and the Workspace](Toolchain-Cases-and-Workspace.md)) |
 
 All other type/subType pairs are available for tool-specific data structures. The Dashboard assigns these during role review.
 
