@@ -9,7 +9,7 @@ Every document created by a tool that has **incoming structures** defined in its
 | Key             | Type   | Purpose                                                                                       |
 |-----------------|--------|-----------------------------------------------------------------------------------------------|
 | `sourceDocs`    | array  | One entry per input document that was imported to produce this output.                        |
-| `inheritedData` | object | Optional, tool-specific data carried over from the inputs. Use `{}` if the tool has none.     |
+| `inheritedData` | object | Tool-specific data carried over from the inputs. The key is mandatory; write `{}` if the tool has nothing to carry over. |
 
 Both keys must also be declared in the main role of the tool's [manifest](Toolchain-Technical-Requirements.md#provenance-fields).
 

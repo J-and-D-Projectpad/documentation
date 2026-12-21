@@ -31,12 +31,51 @@ A DIT is a docPouch document of type `0`, subType `1` that is linked to a specif
 - `templateName` — a human-readable label for this import option
 - `importString` — a pattern that combines static text with references to structure field keys in brackets (e.g., `[name] (2026/2)`)
 
+> **Known deviation — resolved:** the Dashboard's `saveDit()` materialised case mappings as Data Import String
+> documents (0/2) whose `importString` used a *mapping* syntax (`[sourceField] => [targetField]`) that contract
+> tools could not consume (toolchain-dashboard#27). This is fixed by toolchain-dashboard#29; new DITs are
+> materialised as structured `fieldMappings` (below), which take normative precedence over `importString`.
+
+### Structured data-flow mappings (`fieldMappings`) — the preferred import contract
+
+A DIT entry (0/2 document) may carry a `fieldMappings` array instead of (or in addition to) `importString`:
+
+```json
+{
+  "templateName": "PESTEL factors → SWOT",
+  "incomingStructureId": "<source structure _id>",
+  "fieldMappings": [
+    { "source": "political", "target": "opportunities" },
+    { "source": "economic", "target": "opportunities" },
+    { "source": "legal", "target": "threats" }
+  ]
+}
+```
+
+- `source` — a (possibly dotted) path into the source document's content, e.g. `political`, `meta.owner`, or
+  `opportunities[id=O1].name`; an `[id=<value>]` segment filter selects one element of an array field.
+- `target` — the destination field of the importing tool. Structured values (arrays, objects, numbers) are
+  carried over **unmodified** — that is the difference to the string-based grammar above.
+
+**Normative precedence.** When an entry carries a non-empty `fieldMappings` array, it is the authoritative
+import definition and `importString` is ignored. Entries without `fieldMappings` fall back to `importString`
+(the value-template grammar). An entry with neither is invalid. New materialisations — and all AI-agent-driven
+registrations — write `fieldMappings`; legacy documents continue to work unchanged through the fallback.
+
+**Path validation is mandatory at write time.** Before a DIT is materialised, every mapping is validated:
+path syntax (segments match `name` or `name[id=<value>]`), and the first segment of both `source` and `target`
+must exist in the source structure's and the target tool's field lists. Deeper segments cannot be validated
+because manifest structures declare fields flatly. The Dashboard refuses to publish invalid mappings.
+
+Reference reader logic for tools: `parseMappingPath` / `readPath` / `applyFieldMappings` (dashboard
+`src/utils/fieldMappings.js`, mirrored by systemic-consensing's `useDit.js` and SWOT's `ditImport.js`).
+
 At runtime, a tool follows these steps to import data:
 
 1. From the TDD's `assignments`, determine which role corresponds to which `(structureId, type, subType)`.
 2. Look up the tool's DITs by querying docPouch for documents of type `0`, subType `1`; since the query works on metadata only, match each DIT's `toolID` against the tool's own TDD document ID client-side.
 3. For each incoming structure listed in the DIT, query docPouch for documents of the relevant `type` and `subType`.
-4. Resolve the import string by replacing bracketed references (e.g., `[name]`) with the corresponding field values from the source document.
+4. Apply the entry's import definition with the normative precedence: if the entry carries `fieldMappings`, apply them (structured values carry over unmodified); otherwise resolve the `importString` by replacing bracketed references (e.g., `[name]`) with the corresponding field values from the source document.
 5. Process the imported data according to the tool's logic.
 
 Multiple DITs can exist for the same tool, each extracting different fields or composing different import strings.
