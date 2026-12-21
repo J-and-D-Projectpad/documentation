@@ -30,7 +30,7 @@ jobs:
           docker run --rm \
             -v "$GITHUB_WORKSPACE":/opt/project \
             jetbrains/writerside-builder:latest \
-            /opt/builder/scripts/start.sh -h /opt/project -o /opt/project/artifacts
+            -h /opt/project -o /opt/project/artifacts
 
       - name: Upload build output
         uses: actions/upload-artifact@v4
