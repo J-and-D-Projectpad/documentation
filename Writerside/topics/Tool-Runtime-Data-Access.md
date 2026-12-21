@@ -31,6 +31,13 @@ A DIT is a docPouch document of type `0`, subType `1` that is linked to a specif
 - `templateName` — a human-readable label for this import option
 - `importString` — a pattern that combines static text with references to structure field keys in brackets (e.g., `[name] (2026/2)`)
 
+> **Known deviation (Dashboard DIT materialisation):** the Dashboard's current `saveDit()` in the data-flow editor
+> materialises case mappings as Data Import String documents (0/2) whose `importString` uses a *mapping* syntax
+> (`[sourceField] => [targetField]`) instead of the value-template grammar defined here. Contract tools cannot
+> consume these documents yet — tracked as
+> [toolchain-dashboard#27](https://github.com/J-and-D-Projectpad/toolchain-dashboard/issues/27). Until it is fixed,
+> administrators should author DIT import strings that follow the value-template grammar above.
+
 At runtime, a tool follows these steps to import data:
 
 1. From the TDD's `assignments`, determine which role corresponds to which `(structureId, type, subType)`.

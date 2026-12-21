@@ -20,15 +20,21 @@ The manifest can be generated dynamically by the tool or be provided as static f
 |-------------|---------------|---------------------------------------------------|
 | tool        | string        | Display name                                      |
 | version     | string        | Tool version                                      |
-| description | string        | Tool description                                  |
+| description | string        | Tool description — provide at tool level **or** per role; at least one of the two is required so TTM can pre-fill a description |
 | icon        | string        | Base64-encoded icon (max 40KB, 256px longest side)|
 | roles       | array[object] | List of role definitions (see Manifest Role Structure below) |
 
-Available field types are: `string`, `number`, `boolean`, `array`, `object`
+Core field types are: `string`, `number`, `boolean`, `array`, `object`. The schema additionally accepts the
+TTM alias types `text`, `integer`, `float`, `double`, `bool`, `list`, `struct`, `document` and `record`,
+which TTM normalises to the core types.
 
 The complete JSON Schema for manifests is maintained in the repository
 [toolchain-manifest](https://github.com/J-and-D-Projectpad/toolchain-manifest) (`schema/toolchain-manifest.schema.json`).
 Tool authors can validate their manifest there with `npm run validate`.
+
+> **Normative reference:** the JSON Schema is the single source of truth for the manifest *format*. This page
+> describes the semantics and conventions around it and deliberately does not restate field definitions.
+> If documentation and schema ever diverge, the schema and the TTM implementation are authoritative.
 
 ### Manifest Role Structure
 
