@@ -68,7 +68,7 @@ must exist in the source structure's and the target tool's field lists. Deeper s
 because manifest structures declare fields flatly. The Dashboard refuses to publish invalid mappings.
 
 Reference reader logic for tools: `parseMappingPath` / `readPath` / `applyFieldMappings` (dashboard
-`src/utils/fieldMappings.js`, mirrored by systemic-consensing's `useDit.js`).
+`src/utils/fieldMappings.js`, mirrored by systemic-consensing's `useDit.js` and SWOT's `ditImport.js`).
 
 At runtime, a tool follows these steps to import data:
 
