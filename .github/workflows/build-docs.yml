@@ -1,0 +1,91 @@
+name: Build WriterSide docs
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "Writerside/**"
+      - ".github/workflows/build-docs.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: writerside-build
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  build:
+    name: Build docs (JetBrains WriterSide Builder)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build docs
+        run: |
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE":/opt/project \
+            jetbrains/writerside-builder:latest \
+            /opt/builder/scripts/start.sh -h /opt/project -o /opt/project/artifacts
+
+      - name: Upload build output
+        uses: actions/upload-artifact@v4
+        with:
+          name: writerside-artifacts
+          path: artifacts/
+          if-no-files-found: error
+
+  publish:
+    name: Normalize + commit rebuilt artifacts
+    runs-on: ubuntu-latest
+    needs: build
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download build output
+        uses: actions/download-artifact@v4
+        with:
+          name: writerside-artifacts
+          path: artifacts
+
+      - name: Normalize artifact names
+        run: |
+          set -euo pipefail
+          zip_file=$(find artifacts -name 'webHelp*-all.zip' | head -n 1)
+          pdf_file=$(find artifacts -name 'WebHelp.pdf' | head -n 1)
+          [ -n "$zip_file" ] || { echo 'Kein webHelp*-all.zip im Builder-Output — Namensschema prüfen.'; exit 1; }
+          [ -n "$pdf_file" ] || { echo 'Kein WebHelp.pdf im Builder-Output — Namensschema prüfen.'; exit 1; }
+          cp -f "$zip_file" webHelpTOOLCHAIN2-all.zip
+          cp -f "$pdf_file" pdfSourceTOOLCHAIN.pdf
+          echo "Normalisiert: $zip_file → webHelpTOOLCHAIN2-all.zip, $pdf_file → pdfSourceTOOLCHAIN.pdf"
+
+      - name: Commit rebuilt artifacts
+        id: commit
+        run: |
+          set -euo pipefail
+          git config user.name "toolchain-ci-bot"
+          git config user.email "ci@toolchain.local"
+          git add webHelpTOOLCHAIN2-all.zip pdfSourceTOOLCHAIN.pdf
+          if git diff --cached --quiet; then
+            echo "updated=false" >> "$GITHUB_OUTPUT"
+            echo "Artefakte unverändert — kein Commit nötig."
+          else
+            git commit -m "ci: rebuild WriterSide artifacts (topics incl. PRs #3/#4)"
+            git push origin master
+            echo "updated=true" >> "$GITHUB_OUTPUT"
+            echo "Artefakte committed + gepusht."
+          fi
+
+      - name: Reference on issue #2
+        if: steps.commit.outputs.updated == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue comment 2 --repo "$GITHUB_REPOSITORY" \
+            --body "CI: WriterSide-Artefakte aus Commit ${GITHUB_SHA:0:7} neu gebaut — die Topics aus PRs #3/#4 sind jetzt in WebHelp/PDF enthalten."
