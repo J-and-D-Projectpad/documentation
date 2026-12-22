@@ -67,8 +67,14 @@ path syntax (segments match `name` or `name[id=<value>]`), and the first segment
 must exist in the source structure's and the target tool's field lists. Deeper segments cannot be validated
 because manifest structures declare fields flatly. The Dashboard refuses to publish invalid mappings.
 
-Reference reader logic for tools: `parseMappingPath` / `readPath` / `applyFieldMappings` (dashboard
-`src/utils/fieldMappings.js`, mirrored by systemic-consensing's `useDit.js` and SWOT's `ditImport.js`).
+Reference reader logic for tools: the shared package **`@j-and-d/toolchain-helpers`**
+([Toolchain-Helpers](https://github.com/J-and-D-Projectpad/Toolchain-Helpers)) —
+the canonical implementation of the import contract, pinned per tag
+(`npm i github:J-and-D-Projectpad/Toolchain-Helpers#v1.0.2`). The Toolchain
+Dashboard re-exports it on the write side (including the mandatory path
+validation); SWOT and the Ranking-Tool consume it on the read side. The
+Systemic Consensing tool ships equivalent inline logic (additive application
+of both mechanisms) — migration to the package pending.
 
 At runtime, a tool follows these steps to import data:
 
@@ -132,3 +138,4 @@ The provenance and DIT contracts remain binding for standalone and third-party t
 - [Toolchain Technical Requirements](Toolchain-Technical-Requirements.md) — TDD and assignments format
 - [Source Tracking](Source-Tracking.md) — how the `sourceDocs` field enables data lineage
 - [Toolchain Cases and the Workspace](Toolchain-Cases-and-Workspace.md) — how the Dashboard's workspace, cases, and data-flow mappings work
+- [Toolchain-Helpers](https://github.com/J-and-D-Projectpad/Toolchain-Helpers) — the shared implementation of this import contract (`@j-and-d/toolchain-helpers`)
