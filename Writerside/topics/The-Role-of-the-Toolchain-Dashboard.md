@@ -188,13 +188,13 @@ There can be multiple Data Import Templates per document structure, extracting d
 }
 ```
 
-> **Known deviation (Dashboard):** when an administrator saves a Data Import Template through the Dashboard's
-> data-flow editor, the Dashboard materialises one Data Import String per source structure whose `importString`
-> encodes the field mappings as `[sourceField] => [targetField]` pairs joined by `; `. This is **not** the
-> value-substitution syntax described above: tools that resolve import strings per this chapter cannot yet consume
-> such materialised documents. The operative field mappings live with the toolchain case — see
-> [Toolchain Cases and the Workspace](Toolchain-Cases-and-Workspace.md) — and should be treated as the
-> Dashboard-internal representation until the materialisation is aligned with the contract.
+> **Dashboard materialisation (resolved):** when an administrator saves a Data Import Template through the
+> Dashboard's data-flow editor, the Dashboard materialises each entry with the structured `fieldMappings` array
+> (option B) as the authoritative import definition and validates it against both structure definitions at write
+> time via the shared package `@j-and-d/toolchain-helpers`. Entries without `fieldMappings` carry an
+> `importString` in the value-substitution grammar described above (option A); the earlier `=>`-pair encoding was
+> replaced by the contract grammar (toolchain-dashboard#29, #30). Consuming tools resolve both entry forms —
+> inline and ID references to materialised type 0 / subType 2 documents — through the same shared package.
 
 ### Illustrating Document Flows
 Document flows are purely informational and are not enforced by code. They define where documents of a certain structure are expected to flow through the toolchain. Additionally, since documents are expected to **document** their source documents, the actual flow of documents can be visualised as well.

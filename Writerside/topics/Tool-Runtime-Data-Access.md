@@ -63,18 +63,26 @@ import definition and `importString` is ignored. Entries without `fieldMappings`
 registrations — write `fieldMappings`; legacy documents continue to work unchanged through the fallback.
 
 **Path validation is mandatory at write time.** Before a DIT is materialised, every mapping is validated:
-path syntax (segments match `name` or `name[id=<value>]`), and the first segment of both `source` and `target`
+path syntax (segments match `name` or `name[<field>=<value>]`, with `*` allowed as a whole-segment wildcard),
+and the first segment of both `source` and `target`
 must exist in the source structure's and the target tool's field lists. Deeper segments cannot be validated
 because manifest structures declare fields flatly. The Dashboard refuses to publish invalid mappings.
 
 Reference reader logic for tools: the shared package **`@j-and-d/toolchain-helpers`**
 ([Toolchain-Helpers](https://github.com/J-and-D-Projectpad/Toolchain-Helpers)) —
-the canonical implementation of the import contract, pinned per tag
-(`npm i github:J-and-D-Projectpad/Toolchain-Helpers#v1.0.2`). The Toolchain
+the canonical implementation of the import contract and of the Gen-2
+mapping-path core, pinned per tag
+(`npm i github:J-and-D-Projectpad/Toolchain-Helpers#v2.1.0`). The Toolchain
 Dashboard re-exports it on the write side (including the mandatory path
-validation); SWOT and the Ranking-Tool consume it on the read side. The
-Systemic Consensing tool ships equivalent inline logic (additive application
-of both mechanisms) — migration to the package pending.
+validation); every tool of the family consumes it on the read side — the
+PESTEL/TOWS/TAMSAMSOM trio and the SWOT tool via re-export shims, the
+remaining tools (Scoring, Ranking-Tool, Systemic Consensing, Distance from
+Core Mapper, Kano) directly. The Gen-2 core resolves mapping paths with
+segment filters (`factorDetails[category=strength]`) and wildcards
+(`factors.*[impactType=threat]`), builds nested target objects, supports
+`rename`/`single` per mapping, tags mapped list entries with their origin
+(`_from`), and provides case-aware source-document selection for
+multi-document flows.
 
 At runtime, a tool follows these steps to import data:
 
