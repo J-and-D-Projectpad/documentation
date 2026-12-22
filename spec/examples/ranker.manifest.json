@@ -1,0 +1,163 @@
+{
+  "tool": "ranker",
+  "version": "1.0.0",
+  "matchBy": "content.assignments",
+  "description": "Multi-criteria decision ranking tool.",
+  "roles": [
+    {
+      "key": "criteriaSet",
+      "name": "Ranker-criteriaSet",
+      "description": "Container document for a set of criteria",
+      "direction": "both",
+      "structure": [
+        {
+          "key": "setName",
+          "display": "Name of Criteria Set",
+          "type": "string"
+        },
+        {
+          "key": "criteria",
+          "display": "Criteria",
+          "type": "array",
+          "items": "criterion"
+        }
+      ]
+    },
+    {
+      "key": "criterion",
+      "name": "Ranker-criterion",
+      "description": "Single criterion document (embedded inline in the criteriaSet document — no standalone documents of this type are written)",
+      "structure": [
+        {
+          "key": "name",
+          "display": "Criterion Name",
+          "type": "string"
+        },
+        {
+          "key": "desc",
+          "display": "Detailed description about what is being assessed",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "key": "alternativesSet",
+      "name": "Ranker-alternativesSet",
+      "description": "Container document for a set of alternatives",
+      "direction": "both",
+      "structure": [
+        {
+          "key": "setName",
+          "display": "Name of Alternative Set",
+          "type": "string"
+        },
+        {
+          "key": "alternative",
+          "display": "Alternatives",
+          "type": "array",
+          "items": "alternative"
+        }
+      ]
+    },
+    {
+      "key": "alternative",
+      "name": "Ranker-alternative",
+      "description": "Single alternative document (embedded inline in the alternativesSet document — no standalone documents of this type are written)",
+      "structure": [
+        {
+          "key": "name",
+          "display": "Alternative Name",
+          "type": "string"
+        },
+        {
+          "key": "desc",
+          "display": "Description of the Alternative",
+          "type": "string"
+        },
+        {
+          "key": "children",
+          "display": "Children",
+          "type": "array",
+          "items": "alternative"
+        }
+      ]
+    },
+    {
+      "key": "scoringSet",
+      "name": "Ranker-scoringSet",
+      "description": "Container document for a scoring result",
+      "direction": "both",
+      "structure": [
+        {
+          "key": "scoringName",
+          "display": "Name of Scoring Set",
+          "type": "string"
+        },
+        {
+          "key": "sources",
+          "display": "Source Document IDs",
+          "type": "array"
+        },
+        {
+          "key": "pairwise",
+          "display": "Pairwise Comparisons",
+          "type": "array"
+        },
+        {
+          "key": "weights",
+          "display": "Weights",
+          "type": "array"
+        },
+        {
+          "key": "criteria",
+          "display": "Criteria",
+          "type": "array"
+        },
+        {
+          "key": "scorings",
+          "display": "Scorings",
+          "type": "array",
+          "items": "scoring"
+        },
+        {
+          "key": "sourceDocs",
+          "display": "Source Documents (data-flow inputs)",
+          "type": "array"
+        },
+        {
+          "key": "inheritedData",
+          "display": "Inherited Data (origin doc IDs)",
+          "type": "object"
+        }
+      ]
+    },
+    {
+      "key": "scoring",
+      "name": "Ranker-scoring",
+      "description": "Single per-alternative scoring document (embedded inline in the scoringSet document — no standalone documents of this type are written)",
+      "structure": [
+        {
+          "key": "alternativeLabel",
+          "display": "Alternative Label",
+          "type": "string"
+        },
+        {
+          "key": "scoreMode",
+          "display": "Score Mode",
+          "type": "string"
+        },
+        {
+          "key": "criterionScores",
+          "display": "Criterion Scores",
+          "type": "array"
+        },
+        {
+          "key": "children",
+          "display": "Children",
+          "type": "array",
+          "items": "scoring"
+        }
+      ]
+    }
+  ]
+}

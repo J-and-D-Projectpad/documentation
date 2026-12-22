@@ -1,0 +1,27 @@
+name: Validate manifest spec
+
+on:
+  push:
+    branches: [master]
+    paths: ["spec/**"]
+  pull_request:
+    paths: ["spec/**"]
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: npm ci --silent
+        working-directory: spec
+      - name: Validate all example manifests
+        run: node scripts/validate.js
+        working-directory: spec
+      - name: Regenerate port graph (chain.js smoke)
+        run: node scripts/chain.js | tail -2
+        working-directory: spec

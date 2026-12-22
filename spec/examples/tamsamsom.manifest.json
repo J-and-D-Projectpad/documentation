@@ -1,0 +1,80 @@
+{
+  "tool": "TAM-SAM-SOM Calculator",
+  "version": "2.0.0",
+  "description": "Tool for market sizing: TAM (Total Addressable Market), SAM (Serviceable Available Market) and SOM (Serviceable Obtainable Market). SOM is modeled bottom-up as a multi-year constraint simulation from ICP, reachability, go-to-market funnel, sales capacity and churn, with exchangeable revenue models.",
+  "roles": [
+    {
+      "key": "analysis",
+      "name": "TAM-SAM-SOM Analysis",
+      "description": "Market analysis with market definition, TAM/SAM/SOM parameters and a bottom-up multi-year SOM constraint model",
+      "structure": [
+        {
+          "key": "title",
+          "display": "Title",
+          "type": "string"
+        },
+        {
+          "key": "marketName",
+          "display": "Market Description",
+          "type": "string"
+        },
+        {
+          "key": "marketSector",
+          "display": "Market Sector",
+          "type": "string"
+        },
+        {
+          "key": "currency",
+          "display": "Currency",
+          "type": "string"
+        },
+        {
+          "key": "marketPopulation",
+          "display": "Market Population",
+          "type": "number"
+        },
+        {
+          "key": "pricePerUnit",
+          "display": "Price per Unit",
+          "type": "number"
+        },
+        {
+          "key": "samPercentage",
+          "display": "SAM Percentage",
+          "type": "number"
+        },
+        {
+          "key": "filterText",
+          "display": "Geographic/Demographic Filter",
+          "type": "string"
+        },
+        {
+          "key": "somModel",
+          "display": "SOM Model (Bottom-Up Constraint)",
+          "type": "object"
+        },
+        {
+          "key": "timeframe",
+          "display": "Timeframe",
+          "type": "string"
+        },
+        {
+          "key": "targetText",
+          "display": "Target Segment Description",
+          "type": "string"
+        },
+        {
+          "key": "sourceDocs",
+          "display": "Source Documents (data-flow inputs)",
+          "type": "array"
+        },
+        {
+          "key": "inheritedData",
+          "display": "Inherited Data (origin doc IDs)",
+          "type": "object"
+        }
+      ]
+    }
+  ],
+  "icon": "iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAABaElEQVR4nO3SsQ3CQBBFQSfQCZURUQGd0Bs10ABCSFAEWOfzm+DlX7uzPF/vj7otowcIAAEgAASAABAAAkAACAABIAAEgAAQAAJAAAgAASAABIAAEABaFcDp/NDEARAPgHgAxAMgHgDxAIgHQDwA4gEQD4B4AMQDIB4A8QCIB0A8AOIBEA+AeADEAyAeAPEAiAdAPADiARDvZwDadwDEAyAeAPEAiAdAPADiARAPgHgAxFsNwOF20R8DIB4A8QCIB0A8AOIBEA+AeADEAyAeAPEAiAdAPADiARAPgHgAxAMgHgDxAIgHQDwA4gEQD4B4AMQDIN50ADRHAMQDIB4A8QCIB0A8AOIBEA+AeADE2xyA+/W460bfFwAAAAAAAAAAAAAAAAAAYAMjAAAAAAAAAAAAAEY/CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAO0gAOIBEA+AeADEAyDeF9ThEFCzGwLjAAAAAElFTkSuQmCC"
+}

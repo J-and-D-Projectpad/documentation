@@ -1,0 +1,103 @@
+{
+  "tool": "SWOT Analysis",
+  "version": "1.0.0",
+  "description": "Strategisches Analyse-Tool zur Erstellung und Bearbeitung von SWOT-Analysen (Strengths, Weaknesses, Opportunities, Threats) mit zugehörigen Faktor-Details.",
+  "roles": [
+    {
+      "key": "swot",
+      "name": "SWOT Analysis",
+      "description": "Container-Dokument einer SWOT-Analyse mit den vier Quadranten und zugehörigen Faktor-Details",
+      "structure": [
+        {
+          "key": "title",
+          "display": "Title",
+          "type": "string"
+        },
+        {
+          "key": "strengths",
+          "display": "Strengths",
+          "type": "array",
+          "items": "string"
+        },
+        {
+          "key": "weaknesses",
+          "display": "Weaknesses",
+          "type": "array",
+          "items": "string"
+        },
+        {
+          "key": "opportunities",
+          "display": "Opportunities",
+          "type": "array",
+          "items": "string"
+        },
+        {
+          "key": "threats",
+          "display": "Threats",
+          "type": "array",
+          "items": "string"
+        },
+        {
+          "key": "factorDetails",
+          "display": "Factor Details",
+          "type": "array",
+          "items": "swotFactor"
+        },
+        {
+          "key": "sourceDocs",
+          "display": "Source Documents (data-flow inputs)",
+          "type": "array"
+        },
+        {
+          "key": "inheritedData",
+          "display": "Inherited Data (origin doc IDs)",
+          "type": "object"
+        }
+      ]
+    },
+    {
+      "key": "swotFactor",
+      "name": "SWOT Factor",
+      "description": "Zusatzinformationen zu einem einzelnen SWOT-Faktor (Kategorie, Priorität, Quelle, Verknüpfungen)",
+      "structure": [
+        {
+          "key": "factorText",
+          "display": "Factor Text",
+          "type": "string"
+        },
+        {
+          "key": "category",
+          "display": "Category",
+          "type": "string"
+        },
+        {
+          "key": "description",
+          "display": "Description",
+          "type": "string"
+        },
+        {
+          "key": "priority",
+          "display": "Priority",
+          "type": "number"
+        },
+        {
+          "key": "subcategory",
+          "display": "Subcategory",
+          "type": "string"
+        },
+        {
+          "key": "source",
+          "display": "Source",
+          "type": "string"
+        },
+        {
+          "key": "linkedDocuments",
+          "display": "Linked Documents",
+          "type": "array",
+          "items": "string"
+        }
+      ]
+    }
+  ],
+  "icon": "iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAYAAABccqhmAAAFXUlEQVR4nO3du21UURRAUWxiuiAmowJEHxSAyAiJCMkQBdAHogIyYrogRkYg2fJn/h/P3LvXim004ryz576Zh7h4sqMXX19d7fq7HMbPN98vzuXv8tfL166HE3v+49vW18NWv2Dpz9cpYmDpx4/BRj9k8cfxGCGw+POE4HLdH2D5x3LseVn+sayb18oAWP4xHWtuln9Mq+a2NACWf2yHnp/lH9uy+S0MgOWfw6HmaPnnsGiODwJg+eey7zwt/1zuz/NOACz/nHadq+Wf0+253gTA8s9t2/la/rldz3ft14DAvP4/JODdv2OTB4W8+3c4AUCYAEDYpeN/y7p5O/63OAFAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABA2OXPN98vTv0ieDzr5v38xzfXQ4gTAIQJANQD4DagYdM5uw1o+DdnJwAIuwmAU8Dctp2vU8Dcrud75wQgAnPada4iMKfbc31wCyACc9l3niIwl/vzXPgZgAjM4VBzFIE5LJrj0g8BRWBsh56fCIxt2fxWfgsgAmM61txEYEyr5rb2a0ARGMux5yUCY1k3r60ulhdfX13t/Yo4ilOE+tfL166HM7VpqHe+aMTg9M7pdCYGp+d0BgAAAAAAAOzzHMCzd388BHJivz8/PZvnAN6+/+B6OLEvnz5ufT1s9QuW/nydIgaWfvwYbPRDFn8cjxECiz9PCNb+YyDLP5Zjz8vyj2XdvFYGwPKP6Vhzs/xjWjW3pQGw/GM79Pws/9iWzW9hACz/HA41R8s/h0VzfBAAyz+Xfedp+edyf553AmD557TrXC3/nG7P9SYAln9u287X8s/ter7+azAI+/+QgHf/jk0eFPLu3+EEAGECAGGXjv8t6+bt+N/iBABhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhAgBhl78/P7049Yvg8ayb95dPH10PIU4AECYAUA+A24CGTefsNqDh35ydACDsJgBOAXPbdr5OAXO7nu+dE4AIzGnXuYrAnG7P9cEtgAjMZd95isBc7s9z4WcAIjCHQ81RBOawaI5LPwQUgbEden4iMLZl81v5LYAIjOlYcxOBMa2a29qvAUVgLMeelwiMZd28trpYnr37c7X3K+IoThHqt+8/uB6enKdNQ/0Xu3BcN7lsEiUAAAAASUVORK5CYII="
+}

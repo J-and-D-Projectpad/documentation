@@ -1,0 +1,59 @@
+{
+  "tool": "PESTEL Analysis",
+  "version": "1.0.0",
+  "description": "Strategisches Analyse-Tool zur Erfassung des externen Umfelds entlang der PESTEL-Dimensionen (Political, Economic, Social, Technological, Environmental, Legal).",
+  "roles": [
+    {
+      "key": "pestel",
+      "name": "PESTEL Analysis",
+      "description": "Stakeholder-basierte PESTEL-Analyse: Inputs pro Kategorie, zusammengefasste Summary, Feedback und Abschlussbericht.",
+      "structure": [
+        {
+          "key": "title",
+          "display": "Title",
+          "type": "string"
+        },
+        {
+          "key": "political",
+          "display": "Political",
+          "type": "string"
+        },
+        {
+          "key": "economic",
+          "display": "Economic",
+          "type": "string"
+        },
+        {
+          "key": "social",
+          "display": "Social",
+          "type": "string"
+        },
+        {
+          "key": "technological",
+          "display": "Technological",
+          "type": "string"
+        },
+        {
+          "key": "environmental",
+          "display": "Environmental",
+          "type": "string"
+        },
+        {
+          "key": "legal",
+          "display": "Legal",
+          "type": "string"
+        },
+        {
+          "key": "sourceDocs",
+          "display": "Source Documents (data-flow inputs)",
+          "type": "array"
+        },
+        {
+          "key": "inheritedData",
+          "display": "Inherited Data (origin doc IDs)",
+          "type": "object"
+        }
+      ]
+    }
+  ]
+}

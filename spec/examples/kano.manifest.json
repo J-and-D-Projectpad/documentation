@@ -1,0 +1,106 @@
+{
+  "tool": "Kano Quality Model",
+  "version": "1.0.0",
+  "description": "Kano-Modell-Analyse-Tool: Attribute nach Basic (Must-be), Performance (Linear) und Delighter (Attractive) Quality einordnen. Funktionalitaet und Kundenzufriedenheit auf einem interaktiven Plot anpassen, Kano-Frageboegen auswerten und Empfehlungen ableiten.",
+  "roles": [
+    {
+      "key": "kanoAnalysis",
+      "name": "Kano Quality Model Analysis",
+      "description": "Kano-Analyse mit Attributliste (Funktionalitaet/Zufriedenheit je Kategorie) und Fragebogen-Ergebnissen",
+      "structure": [
+        {
+          "key": "title",
+          "display": "Title",
+          "type": "string"
+        },
+        {
+          "key": "features",
+          "display": "Features",
+          "type": "array",
+          "items": "kanoFeature"
+        },
+        {
+          "key": "questionnaireResults",
+          "display": "Questionnaire Results",
+          "type": "array",
+          "items": "kanoQuestionnaireResult"
+        },
+        {
+          "key": "sourceDocs",
+          "display": "Source Documents (data-flow inputs)",
+          "type": "array"
+        },
+        {
+          "key": "inheritedData",
+          "display": "Inherited Data (origin doc IDs)",
+          "type": "object"
+        }
+      ]
+    },
+    {
+      "key": "kanoFeature",
+      "name": "Kano Feature",
+      "description": "Ein Kano-Attribut mit Kategorie, Funktionalitaetsgrad und Zufriedenheitswert",
+      "structure": [
+        {
+          "key": "id",
+          "display": "ID",
+          "type": "string"
+        },
+        {
+          "key": "feature",
+          "display": "Feature",
+          "type": "string"
+        },
+        {
+          "key": "category",
+          "display": "Category",
+          "type": "string"
+        },
+        {
+          "key": "functionality",
+          "display": "Functionality",
+          "type": "number"
+        },
+        {
+          "key": "satisfaction",
+          "display": "Satisfaction",
+          "type": "number"
+        },
+        {
+          "key": "explanation",
+          "display": "Explanation",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "key": "kanoQuestionnaireResult",
+      "name": "Kano Questionnaire Result",
+      "description": "Ausgewertete Antwort eines Kano-Fragebogens fuer ein Attribut",
+      "structure": [
+        {
+          "key": "feature",
+          "display": "Feature",
+          "type": "string"
+        },
+        {
+          "key": "category",
+          "display": "Category",
+          "type": "string"
+        },
+        {
+          "key": "functional",
+          "display": "Functional Response",
+          "type": "string"
+        },
+        {
+          "key": "dysfunctional",
+          "display": "Dysfunctional Response",
+          "type": "string"
+        }
+      ]
+    }
+  ],
+  "icon": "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"
+}

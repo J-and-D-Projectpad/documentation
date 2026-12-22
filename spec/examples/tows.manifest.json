@@ -1,0 +1,132 @@
+{
+  "tool": "TOWS Strategy Mapping",
+  "version": "1.0.0",
+  "description": "Strategisches Tool zur Ableitung von Handlungsstrategien aus SWOT-Analysen über die TOWS-Matrix (SO, ST, WO, WT) mit Faktor- und Strategie-Details.",
+  "roles": [
+    {
+      "key": "tows",
+      "name": "TOWS Analysis",
+      "description": "Container-Dokument einer SWOT-to-TOWS-Strategieanalyse mit SWOT-Faktoren und abgeleiteten Strategien",
+      "structure": [
+        {
+          "key": "title",
+          "display": "Title",
+          "type": "string"
+        },
+        {
+          "key": "swotFactors",
+          "display": "SWOT Factors",
+          "type": "array",
+          "items": "towsFactor"
+        },
+        {
+          "key": "strategies",
+          "display": "Strategies",
+          "type": "array",
+          "items": "towsStrategy"
+        },
+        {
+          "key": "sourceDocs",
+          "display": "Source Documents (data-flow inputs)",
+          "type": "array"
+        },
+        {
+          "key": "inheritedData",
+          "display": "Inherited Data (origin doc IDs)",
+          "type": "object"
+        }
+      ]
+    },
+    {
+      "key": "towsFactor",
+      "name": "TOWS Factor",
+      "description": "Einzelner SWOT-Faktor (Stärke, Schwäche, Chance, Bedrohung) mit Details",
+      "structure": [
+        {
+          "key": "swotType",
+          "display": "SWOT Type",
+          "type": "string"
+        },
+        {
+          "key": "category",
+          "display": "Category",
+          "type": "string"
+        },
+        {
+          "key": "text",
+          "display": "Text",
+          "type": "string"
+        },
+        {
+          "key": "description",
+          "display": "Description",
+          "type": "string"
+        },
+        {
+          "key": "source",
+          "display": "Source",
+          "type": "string"
+        },
+        {
+          "key": "priority",
+          "display": "Priority",
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "key": "towsStrategy",
+      "name": "TOWS Strategy",
+      "description": "Aus der TOWS-Matrix abgeleitete Handlungsstrategie mit Verknüpfungen zu SWOT-Faktoren",
+      "structure": [
+        {
+          "key": "title",
+          "display": "Title",
+          "type": "string"
+        },
+        {
+          "key": "type",
+          "display": "Type",
+          "type": "string"
+        },
+        {
+          "key": "description",
+          "display": "Description",
+          "type": "string"
+        },
+        {
+          "key": "priority",
+          "display": "Priority",
+          "type": "number"
+        },
+        {
+          "key": "timeline",
+          "display": "Timeline",
+          "type": "string"
+        },
+        {
+          "key": "resources",
+          "display": "Resources",
+          "type": "string"
+        },
+        {
+          "key": "kpis",
+          "display": "KPIs",
+          "type": "string"
+        },
+        {
+          "key": "linkedFactors",
+          "display": "Linked Factors",
+          "type": "array",
+          "items": "string"
+        },
+        {
+          "key": "rationale",
+          "display": "Rationale",
+          "type": "object"
+        }
+      ]
+    }
+  ],
+  "icon": "iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAABf0lEQVR4nO3SMRGAMBREwfS4wAZtdCAGIbhBDxW0oUVAZn5x+2ZOwW1br32k7t92vJFr1ScAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA9UcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALMADEUHQHgAhNeecxmp+3f3HjkAAKg/AgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACoPgEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAmLgPHHftO50CQnUAAAAASUVORK5CYII="
+}

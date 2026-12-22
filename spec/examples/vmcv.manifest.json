@@ -1,0 +1,201 @@
+{
+  "tool": "vmcv",
+  "version": "1.0.0",
+  "matchBy": "content.assignments",
+  "description": "Vision, Mission and Corporate Values framework tool.",
+  "roles": [
+    {
+      "key": "normativeCore",
+      "description": "Top-level container holding the vision, mission, need and the set of corporate values for an analysis.",
+      "structure": [
+        {
+          "key": "name",
+          "display": "Analysis Name",
+          "type": "string"
+        },
+        {
+          "key": "assignments",
+          "display": "Assignments",
+          "type": "object"
+        },
+        {
+          "key": "vision",
+          "display": "Vision",
+          "type": "object"
+        },
+        {
+          "key": "mission",
+          "display": "Mission",
+          "type": "object"
+        },
+        {
+          "key": "need",
+          "display": "Need",
+          "type": "object"
+        },
+        {
+          "key": "values",
+          "display": "Values",
+          "type": "array",
+          "items": "corporateValue"
+        },
+        {
+          "key": "sourceDocs",
+          "display": "Source Documents (data-flow inputs)",
+          "type": "array"
+        },
+        {
+          "key": "inheritedData",
+          "display": "Inherited Data (origin doc IDs)",
+          "type": "object"
+        }
+      ]
+    },
+    {
+      "key": "corporateValue",
+      "description": "A corporate value anchoring a tree of value issues.",
+      "structure": [
+        {
+          "key": "name",
+          "display": "Value Name",
+          "type": "string"
+        },
+        {
+          "key": "desc",
+          "display": "Value Description",
+          "type": "string"
+        },
+        {
+          "key": "issues",
+          "display": "Value Issues",
+          "type": "array",
+          "items": "valueIssue"
+        }
+      ]
+    },
+    {
+      "key": "valueIssue",
+      "description": "A corporate value issue anchoring its goals.",
+      "structure": [
+        {
+          "key": "name",
+          "display": "Issue Name",
+          "type": "string"
+        },
+        {
+          "key": "desc",
+          "display": "Issue Description",
+          "type": "string"
+        },
+        {
+          "key": "goals",
+          "display": "Issue Goals",
+          "type": "array",
+          "items": "valueGoal"
+        }
+      ]
+    },
+    {
+      "key": "valueGoal",
+      "description": "A corporate value goal anchoring its activities.",
+      "structure": [
+        {
+          "key": "Name",
+          "display": "Goal Name",
+          "type": "string"
+        },
+        {
+          "key": "desc",
+          "display": "Goal Description",
+          "type": "string"
+        },
+        {
+          "key": "responsible",
+          "display": "Responsible Person",
+          "type": "string"
+        },
+        {
+          "key": "activities",
+          "display": "Value Activities",
+          "type": "array",
+          "items": "valueActivity"
+        }
+      ]
+    },
+    {
+      "key": "valueActivity",
+      "description": "A corporate value activity anchoring its norms.",
+      "structure": [
+        {
+          "key": "name",
+          "display": "Activity Name",
+          "type": "string"
+        },
+        {
+          "key": "desc",
+          "display": "Activity Description",
+          "type": "string"
+        },
+        {
+          "key": "responsible",
+          "display": "Responsible Person",
+          "type": "string"
+        },
+        {
+          "key": "norms",
+          "display": "Activity Norms",
+          "type": "array",
+          "items": "valueNorm"
+        }
+      ]
+    },
+    {
+      "key": "valueNorm",
+      "description": "A corporate value norm anchoring its thresholds.",
+      "structure": [
+        {
+          "key": "name",
+          "display": "Norm Name",
+          "type": "string"
+        },
+        {
+          "key": "description",
+          "display": "Description of norm",
+          "type": "string"
+        },
+        {
+          "key": "targetArray",
+          "display": "Norm Targets",
+          "type": "array",
+          "items": "valueThreshold"
+        }
+      ]
+    },
+    {
+      "key": "valueThreshold",
+      "description": "A target/threshold describing a measurable norm target.",
+      "structure": [
+        {
+          "key": "name",
+          "display": "Threshold Name",
+          "type": "string"
+        },
+        {
+          "key": "description",
+          "display": "Description of threshold",
+          "type": "string"
+        },
+        {
+          "key": "assessor",
+          "display": "Name of assessing person or institution",
+          "type": "string"
+        },
+        {
+          "key": "targetDef",
+          "display": "Numeric definition of threshold",
+          "type": "string"
+        }
+      ]
+    }
+  ]
+}

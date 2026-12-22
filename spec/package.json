@@ -1,0 +1,13 @@
+{
+  "name": "toolchain-manifest",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Unified manifest schema for Toolchain-Family tools, aligned with the Toolchain Tool Manager (TTM) contract.",
+  "scripts": {
+    "validate": "node scripts/validate.js"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1"
+  }
+}

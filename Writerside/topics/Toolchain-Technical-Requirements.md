@@ -29,7 +29,7 @@ TTM alias types `text`, `integer`, `float`, `double`, `bool`, `list`, `struct`, 
 which TTM normalises to the core types.
 
 The complete JSON Schema for manifests is maintained in the repository
-[toolchain-manifest](https://github.com/J-and-D-Projectpad/toolchain-manifest) (`schema/toolchain-manifest.schema.json`).
+this repository (`spec/schema/toolchain-manifest.schema.json` — formerly the separate `toolchain-manifest` repository).
 Tool authors can validate their manifest there with `npm run validate`.
 
 > **Normative reference:** the JSON Schema is the single source of truth for the manifest *format*. This page
@@ -68,7 +68,7 @@ Optional field and role properties:
 - `items` – element type of an `array` field, or the key of another role (e.g. `"items": "corporateValue"`)
 - `reference` – key of another role that an `object` field points to
 - `direction` (on a role) – `provides` (default), `consumes` or `both`; describes the role's place in the data flow
-  (see `PORTS.md` in [toolchain-manifest](https://github.com/J-and-D-Projectpad/toolchain-manifest))
+  (see `spec/PORTS.md` in this repository)
 
 ### Provenance Fields
 

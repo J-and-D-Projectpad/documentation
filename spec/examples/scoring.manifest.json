@@ -1,0 +1,62 @@
+{
+  "tool": "Utility Value Analysis",
+  "version": "1.0.0",
+  "description": "Multi-criteria decision scoring: rate alternatives against weighted criteria on a 1-5 scale. Aggregated utility scores across all raters produce a ranked recommendation.",
+  "roles": [
+    {
+      "key": "analysis",
+      "name": "Utility Value Analysis",
+      "description": "Scoring model with criteria, weights, alternatives, per-rater ratings and aggregated results",
+      "structure": [
+        {
+          "key": "title",
+          "display": "Title",
+          "type": "string"
+        },
+        {
+          "key": "criteria",
+          "display": "Criteria",
+          "type": "array",
+          "items": "string"
+        },
+        {
+          "key": "weights",
+          "display": "Criteria Weights",
+          "type": "object"
+        },
+        {
+          "key": "alternatives",
+          "display": "Alternatives",
+          "type": "array",
+          "items": "string"
+        },
+        {
+          "key": "alternativeInfo",
+          "display": "Alternative Descriptions",
+          "type": "object"
+        },
+        {
+          "key": "ratingScale",
+          "display": "Rating Scale",
+          "type": "object"
+        },
+        {
+          "key": "userRatings",
+          "display": "User Ratings",
+          "type": "object"
+        },
+        {
+          "key": "sourceDocs",
+          "display": "Source Documents (data-flow inputs)",
+          "type": "array"
+        },
+        {
+          "key": "inheritedData",
+          "display": "Inherited Data (origin doc IDs)",
+          "type": "object"
+        }
+      ]
+    }
+  ],
+  "icon": "iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAACsUlEQVR4nO3a20lDURSE4ZSQCvJuDfZjGYJl2ZIViAj6FAji0X3NWrPm3zCvg2fPF8RjTu8fn1/EN6foH4AAgACAAIAAgACAAIBYArg8PFol+r5DAERfukpKAYi+TPXIAoi+uGqRAhB9WVWTHkD0BbkkJYDoS3FLKgDRl+GaFACiL8E9oQCiH57MIxgGEP3QZA2CIQDRD0vWIQBAodwFQPRDkrUIugBEPxxZjwAABbMFQPRDkT0IAJA459eX4QCgQNIAiL4I18wAuDT+GgBA4gDAPAAwDwDMAwDzAMA8KQBEX4JzZgG0IABA4gBAIE/Pb8MBQIFkB3B0AGAA4K8DAAAAoDKA/w4ACgNoOQAAAAAqAmg9ACgIoHd8ABQCMDK+DYCdIwFAINUBjI4PgAIAZsYHQDIAR2fVn3wAEAVwhGD20w8AIQA/EawYHwBiAG4RtJwL3weoB6DnAMAYwLUTAIYAznwlTBPAKgSSAJRG2t09Oz4ACnTPjA+AIt2j4wOgSHfPCx8AFOxufenz22tiABTobnn1e/RPIgAU6B75TiAACnUDQGAkAAAAAAAwAaB6kardADDvBoB5NwDMuwFg3g0A824AmHcDwLwbAObdADDvBoB5NwDMuwFg3g0A824AmHcDwLwbAObdADDvBoB5NwDMuwFg3g0A824AmHcDwLwbAObdADDvTgHgFoHqRap2zwJo2RYAibsBYN4NAPNuAJh3A8C8GwDm3WkAXBGoXqRq9wyA1l27ABCdAMA8ywGAQCc9mwKgYLYBAEH+9O7ZDQAEeTOyJQAK5W4AQJAvozsOAwBBnsxsOAUABPGZ3W8aAAh0x18GAASa4y8FAAK98ZcDAILO8FsBgEBj/K0AgJB7+LsBAEO+0cMAgCNmZAkABAAEAAQABAAEAAQABABke74BfbTHKxA1ubIAAAAASUVORK5CYII="
+}
