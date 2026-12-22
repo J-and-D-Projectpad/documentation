@@ -62,6 +62,27 @@ import definition and `importString` is ignored. Entries without `fieldMappings`
 (the value-template grammar). An entry with neither is invalid. New materialisations — and all AI-agent-driven
 registrations — write `fieldMappings`; legacy documents continue to work unchanged through the fallback.
 
+**Case binding (`caseId`, optional — defined).** A DIT may carry `content.caseId`; its value is the **`_id` of
+the case document** (structure 98/0), compared exactly. A DIT without `caseId` is a *template* and applies to
+every case. When a tool runs inside a case (`?case=<caseDocId>`), the resolution is:
+
+1. Case-bound DIT entries replace template entries **per incoming structure** — a case may rewire single
+   structures without touching the template for all other cases.
+2. Among several DITs covering the same incoming structure, the **most recently saved** wins
+   (`content.updatedAt`; the Dashboard writes it when materialising a DIT).
+3. If no Case-DIT matches the active case, the templates apply; tools are encouraged to make that visible
+   (e.g. a "template active" hint in the import UI).
+
+One duty applies to **all** tools: a tool **without** a case model must **skip** DITs that carry `caseId`
+entirely — a foreign case's wiring must never be applied as if it were a template. The reference
+implementation of the resolution is the shared package (`selectDitEntries`); today Case-DITs are created via
+scripts or the API — the Dashboard's DIT editor gains a case selector together with the case-binding rollout.
+
+*Known limitation (separate mechanism):* source-document selection *within* an import is not case-scoped in
+every tool yet (reference tools match the case name in the document title; some tools read all documents of
+the source type the login can access). Multi-tenant deployments — e.g. several student groups in one
+docPouch — must not go live before source-document scoping is settled.
+
 **Path validation is mandatory at write time.** Before a DIT is materialised, every mapping is validated:
 path syntax (segments match `name` or `name[<field>=<value>]`, with `*` allowed as a whole-segment wildcard),
 and the first segment of both `source` and `target`
