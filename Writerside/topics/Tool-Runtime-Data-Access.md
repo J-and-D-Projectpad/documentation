@@ -78,10 +78,16 @@ entirely — a foreign case's wiring must never be applied as if it were a templ
 implementation of the resolution is the shared package (`selectDitEntries`); today Case-DITs are created via
 scripts or the API — the Dashboard's DIT editor gains a case selector together with the case-binding rollout.
 
-*Known limitation (separate mechanism):* source-document selection *within* an import is not case-scoped in
-every tool yet (reference tools match the case name in the document title; some tools read all documents of
-the source type the login can access). Multi-tenant deployments — e.g. several student groups in one
-docPouch — must not go live before source-document scoping is settled.
+**Case-scoped source data (multi-tenant isolation).** Every outgoing document a tool writes while a case is
+active carries `content.caseId` (the case document's `_id`). Source-document selection is case-scoped through
+the shared package: documents stamped with a **foreign** caseId are **never** candidates — with or without an
+active case; the active case's stamped documents are exact, title-agnostic candidates; documents **without**
+a caseId (legacy or deliberately global data) remain reachable through the classic case-name matching, so
+pre-stamp data keeps working until it is re-saved or backfilled. Without an active case, only unstamped
+(global) documents are visible. Several groups can therefore share one tool deployment in parallel: their
+data is separated by the case stamp, not by title conventions. Deployments migrating pre-stamp data attribute
+it once with the dashboard's `stamp-case-docs` script (title matching, backed up, structural types and the
+case document itself excluded).
 
 **Path validation is mandatory at write time.** Before a DIT is materialised, every mapping is validated:
 path syntax (segments match `name` or `name[<field>=<value>]`, with `*` allowed as a whole-segment wildcard),
