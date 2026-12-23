@@ -1,0 +1,28 @@
+# Pandoc defaults for the toolchain PDF build (pdf-engine: typst).
+# The input order defines the chapter order — successor of the old
+# Writerside/cfg/toolchain.tree. Build with:
+#   pandoc --defaults pdf/defaults.yaml -o toolchain.pdf
+
+input-files:
+  - docs/What-is-a-toolchain.md
+  - docs/docPouch-Backend.md
+  - docs/Toolchain-Technical-Requirements.md
+  - docs/The-Role-of-the-Toolchain-Dashboard.md
+  - docs/Tool-Runtime-Data-Access.md
+  - docs/Source-Tracking.md
+  - docs/Toolchain-Setup-Process.md
+  - docs/Toolchain-Cases-and-Workspace.md
+
+from: markdown
+to: typst
+pdf-engine: typst
+include-in-header:
+  - pdf/page-setup.typst
+
+variables:
+  title: Decentralized Toolchain
+  subtitle: Documentation of the Toolchain-Family
+  papersize: a4
+  toc: true
+  toc-depth: 2
+  colorlinks: true

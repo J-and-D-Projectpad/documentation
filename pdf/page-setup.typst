@@ -1,0 +1,8 @@
+// Print layout settings for the toolchain PDF.
+// Included by pandoc via `include-in-header` (see pdf/defaults.yaml).
+
+// Page numbering in the footer.
+#set page(numbering: "1")
+
+// Reuse the site's link color for printed links.
+#show link: set text(fill: rgb("#2b6cb0"))
