@@ -1,5 +1,8 @@
 # Toolchain Documentation
 
+> 📖 **Doku online lesen:** <https://j-and-d-projectpad.github.io/documentation/>
+> — PDF ([`toolchain.pdf`](toolchain.pdf)) und Offline-HTML ([`documentation-html.zip`](documentation-html.zip)) hält der CI-Build aktuell in diesem Repo.
+
 Dokumentation und Normativa der Toolchain-Family — alles an einem Ort:
 
 | Pfad | Inhalt | Form |
