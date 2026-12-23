@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE pdf-configs SYSTEM "https://resources.jetbrains.com/writerside/1.0/pdf-configs.dtd">
-<pdf-configs>
-    <build>
-        <option name="locale" value=""/>
-    </build>
-</pdf-configs>

@@ -4,7 +4,7 @@ Dokumentation und Normativa der Toolchain-Family — alles an einem Ort:
 
 | Pfad | Inhalt | Form |
 |---|---|---|
-| `Writerside/topics/` | Vertrags-Doku für Menschen (Registration, Runtime Data Access, Source Tracking, …) | WriterSide → PDF/WebHelp (CI) |
+| `docs/` | Vertrags-Doku für Menschen (Registration, Runtime Data Access, Source Tracking, …) | Markdown → HTML-Site (Pages) + PDF (CI) |
 | `spec/schema/` | **Manifest-Schema** — der maschinenlesbare Registrierungsvertrag | JSON Schema |
 | `spec/examples/` | 10 Beispiel-Manifeste (gegen das Schema validiert) | JSON |
 | `spec/scripts/` | Manifest-Validierung + Chain-Analyzer (`chain.js`) | Node |
@@ -17,8 +17,16 @@ cd spec && npm ci && npm run validate
 ```
 
 CI: `.github/workflows/spec-validate.yml` (bei `spec/**`-Änderungen) und
-`.github/workflows/build-docs.yml` (WriterSide-Build bei `Writerside/**`-Änderungen,
-committet PDF/WebHelp zurück).
+`.github/workflows/docs.yml` (HTML-Site + PDF bei `docs/**`-Änderungen,
+deployt nach GitHub Pages und committet `documentation-html.zip` + `toolchain.pdf` zurück).
+
+Lokal bauen:
+
+```bash
+pip install -r requirements.txt
+mkdocs build --strict            # HTML-Site nach site/
+pandoc --defaults pdf/defaults.yaml -o toolchain.pdf   # PDF (braucht typst + pandoc)
+```
 
 ## Verwandte Repos
 

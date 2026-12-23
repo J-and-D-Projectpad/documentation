@@ -1,0 +1,44 @@
+# Documentation site config — replaces the old Writerside toolchain.tree.
+# Content lives in docs/ as plain Markdown; CI (docs.yml) builds this into
+# a GitHub Pages site and a Typst PDF (see pdf/defaults.yaml).
+
+site_name: Decentralized Toolchain
+site_description: Documentation and normativa of the Toolchain-Family
+site_url: https://j-and-d-projectpad.github.io/documentation/
+repo_url: https://github.com/J-and-D-Projectpad/documentation
+repo_name: J-and-D-Projectpad/documentation
+edit_uri: edit/master/docs/
+
+strict: true
+
+theme:
+  name: material
+  language: en
+  features:
+    - content.code.copy
+    - navigation.top
+    - navigation.footer
+    - search.highlight
+    - search.share
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+# Chapter order — successor of Writerside/cfg/toolchain.tree.
+nav:
+  - What is a toolchain?: What-is-a-toolchain.md
+  - docPouch — The Document Backbone: docPouch-Backend.md
+  - Toolchain Technical Requirements: Toolchain-Technical-Requirements.md
+  - The Toolchain Dashboard (TCB): The-Role-of-the-Toolchain-Dashboard.md
+  - Tool Runtime Data Access: Tool-Runtime-Data-Access.md
+  - Source Tracking: Source-Tracking.md
+  - Toolchain Setup Process: Toolchain-Setup-Process.md
+  - Toolchain Cases and the Workspace: Toolchain-Cases-and-Workspace.md
